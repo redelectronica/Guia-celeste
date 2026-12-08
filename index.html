@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía Celeste Uruguay</title>
+<meta name="description" content="Los lugares, los paseos y las comidas que no te podés perder de Uruguay. Guía gratis en español, inglés y portugués.">
+<meta name="theme-color" content="#3d8fd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Guía Celeste Uruguay">
+<meta property="og:description" content="Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito.">
+<meta property="og:image" content="https://redelectronica.github.io/guia-celeste/icon-512.png">
+<meta property="og:url" content="https://redelectronica.github.io/guia-celeste/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, sunny, practical — a pocket guide for visitors
+   IDEA: a printed city pocket guide with the flag's sun and sky stripes
+   PICTURE: Montevideo skyline (Palacio Salvo) over the Rambla under the Sol de Mayo
+   COLOUR and TYPE: sky celeste #3d8fd1, white, sun gold #f2b705; Archivo 800/400
+   LAYOUT: compact header scene, then the working guide: start point, tabs, cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a2a);--ink:light-dark(#0f2236,#eaf3fb);--soft:light-dark(#5a6b7c,#9fb4c8);
+--sky:light-dark(#3d8fd1,#2f6fa6);--sky2:light-dark(#e7f2fb,#13283d);--sun:#f2b705;--line:light-dark(#d9e6f1,#1f3a54);--card:light-dark(#ffffff,#10243a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+.hin{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:6px 0 0;opacity:.92;font-size:16px}
+.langs{display:flex;gap:6px}
+.langs button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;min-width:48px;height:40px;font:600 14px Archivo,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--sky)}
+.scene{display:block;width:100%;height:clamp(170px,34vw,300px);margin-top:6px}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 40px}
+.from{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sky2);border-radius:14px;padding:12px 14px}
+.fl{font-weight:600}
+[hidden]{display:none!important}
+.pick{flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px Archivo,sans-serif;text-align:left;cursor:pointer}
+.pick svg{flex:none}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,15,28,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheetIn{background:var(--card);width:min(560px,100%);max-height:85vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheetHd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheetHd h3{margin:0;font-size:20px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--sky2);color:var(--ink);font-size:18px;cursor:pointer}
+.sheetList{overflow-y:auto;padding-bottom:12px}
+.grp{padding:14px 20px 6px;font-size:13px;font-weight:800;color:var(--soft);background:var(--sky2)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:12px 20px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:17px/1.3 Archivo,sans-serif;text-align:left;cursor:pointer}
+.opt span{flex:1}
+.opt.gps{font-weight:800;color:light-dark(#1d5d96,#8fc6ef)}
+.gpsMsg{margin:0;padding:0 20px}.gpsMsg:empty{display:none}
+.opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--soft)}
+.opt[aria-checked=true]{font-weight:600}
+.opt[aria-checked=true] i{border-color:var(--sky);background:radial-gradient(circle,var(--sky) 0 5px,transparent 6px)}
+select,input{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 12px}
+.from select{flex:1 1 220px}
+.note{font-size:13px;color:var(--soft);margin:6px 2px 0}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:18px 0 12px}
+.tabs button{background:none;border:0;border-bottom:3px solid var(--line);border-radius:10px 10px 0 0;padding:10px 6px;text-align:center;min-height:48px;font:800 16px Archivo,sans-serif;color:light-dark(#1d5d96,#8fc6ef);cursor:pointer}
+:root[data-theme=light] .tabs button{color:#1d5d96}:root[data-theme=dark] .tabs button{color:#8fc6ef}
+.tabs button[aria-selected=true]{color:#fff;background:#1d5d96;border-color:var(--sun)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{color:#fff;background:#2a6fae}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar input{flex:1 1 200px}
+.bar input{width:100%}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:-4px 0 14px}
+.chips .chip{width:100%;padding:0 6px}
+@media(max-width:600px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chips::-webkit-scrollbar{display:none}
+.chip,.btn,.langs button{flex:none;white-space:nowrap;line-height:1}
+.tabs button{display:flex;align-items:center;justify-content:center;line-height:1.2;text-wrap:balance}
+.chip{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;height:40px;font:600 14px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:20px;line-height:1.2}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.km{white-space:nowrap;font-weight:800;color:var(--ink);background:var(--sky2);border-radius:8px;padding:2px 8px}
+.card p{margin:0}
+.tip{font-size:14px;border-left:3px solid var(--sun);padding-left:10px;color:var(--soft)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:12px;font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.go{background:var(--sky);color:#fff}
+.say{background:var(--sky2);color:var(--ink)}
+.say[aria-pressed=true]{background:var(--sun);color:#0f2236}
+.empty{color:var(--soft);padding:20px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.info .card h3{font-size:18px}
+.pr{white-space:nowrap;font-weight:600;color:var(--ink)}
+.own{border-color:var(--sun)}
+.addf{margin-top:18px;background:var(--sky2);border:0}
+.addf label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;flex:1 1 160px}
+.addf input,.addf select{width:100%}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+textarea{width:100%;min-height:110px;font:14px Archivo,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.fx{grid-column:1/-1}
+.fx table{width:100%;border-collapse:collapse;font-size:16px}
+.fx th,.fx td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.fx th:first-child,.fx td:first-child{text-align:left}
+.fx th{font-size:13px;color:var(--soft);font-weight:600}
+.fxc{display:flex;gap:10px;flex-wrap:wrap}
+.fxc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 140px}
+.fxc input,.fxc select{width:100%}
+.fxr{font-size:clamp(26px,6vw,34px);font-weight:800;margin:4px 0 0;line-height:1.1}
+.river{margin:16px 0 4px;padding:16px;border-radius:16px;background:light-dark(#e3f1fb,#12304a);border:1px solid light-dark(#bcdcf3,#1f4a6e)}
+:root[data-theme=light] .river{background:#e3f1fb;border-color:#bcdcf3}:root[data-theme=dark] .river{background:#12304a;border-color:#1f4a6e}
+.river h3{margin:0 0 4px;font-size:20px;color:light-dark(#1d5d96,#8fc6ef)}
+.river>p{margin:0 0 10px}
+.river dl{margin:0;display:grid;gap:8px}
+.river dl div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;padding-top:8px;border-top:1px solid light-dark(#bcdcf3,#1f4a6e)}
+.river dt{font-weight:800;font-size:15px}
+.river dd{margin:0}
+@media(max-width:420px){.river dl div{grid-template-columns:1fr;gap:2px}}
+.vars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vars li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--sky2)}
+.vars b{color:light-dark(#1d5d96,#8fc6ef)}
+:root[data-theme=light] .vars b{color:#1d5d96}:root[data-theme=dark] .vars b{color:#8fc6ef}
+.hist{border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.hist summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:light-dark(#1d5d96,#8fc6ef)}
+:root[data-theme=light] .hist summary{color:#1d5d96}:root[data-theme=dark] .hist summary{color:#8fc6ef}
+.hist p{margin:0 0 12px}
+footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:15px;padding:10px 2px}}
+.rhead h2{font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.rhead p{margin:0 0 8px}
+.route{list-style:none;margin:18px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:48px 22px minmax(0,1fr);column-gap:8px}
+.stop .k{font-weight:800;text-align:right;padding-top:2px;white-space:nowrap;font-size:15px}
+.stop .k small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--sky);opacity:.35}
+.stop:first-child .rail::before{top:12px}.stop:last-child .rail::before{bottom:calc(100% - 12px)}
+.rail i{position:relative;margin-top:4px;width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--sky)}
+.stop.end .rail i{background:var(--sun);border-color:var(--sun)}
+.sbody{padding:0 0 22px}
+.sbody h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+.sbody p{margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:13px;font-weight:600;border-radius:8px;padding:3px 8px;background:var(--sky2)}
+.tag.riv{background:#d9eefc;color:#0f4a78}
+:root[data-theme=dark] .tag.riv{background:#173a57;color:#cfe8fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.riv{background:#173a57;color:#cfe8fb}}
+.sbody .say{height:40px;padding:0 14px;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.ray{transform-origin:center;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div>
+      <h1>Guía Celeste</h1>
+      <p class="sub" id="sub">Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito</p>
+    </div>
+    <div class="langs" role="group" aria-label="Idioma">
+      <button data-l="es" aria-pressed="true">ES</button>
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Plaza Independencia: monumento a Artigas, Puerta de la Ciudadela y Palacio Salvo">
+    <defs>
+      <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe4c8"/><stop offset="1" stop-color="#d4c5a1"/></linearGradient>
+      <linearGradient id="gran" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c2cb"/><stop offset="1" stop-color="#8e98a3"/></linearGradient>
+      <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5446"/><stop offset="1" stop-color="#26352b"/></linearGradient>
+      <g id="palm"><rect x="-2.5" y="-70" width="5" height="70" fill="#7a6648"/><g fill="#2f7a4a"><path d="M0-70 C-20-80-34-74-42-62 C-28-70-14-70 0-68Z"/><path d="M0-70 C20-80 34-74 42-62 C28-70 14-70 0-68Z"/><path d="M0-70 C-10-90-26-94-34-90 C-20-86-10-80 0-68Z"/><path d="M0-70 C10-90 26-94 34-90 C20-86 10-80 0-68Z"/><path d="M0-70 C-4-92 2-100 6-102 C4-90 4-80 0-68Z"/></g></g>
+    </defs>
+    <g transform="translate(612 46)">
+      <g class="ray" fill="#f2b705" opacity=".9"><g id="r"><path d="M-3 -38 L3 -38 L0 -26Z"/><path d="M-3 38 L3 38 L0 26Z"/></g>
+        <use href="#r" transform="rotate(22.5)"/><use href="#r" transform="rotate(45)"/><use href="#r" transform="rotate(67.5)"/><use href="#r" transform="rotate(90)"/><use href="#r" transform="rotate(112.5)"/><use href="#r" transform="rotate(135)"/><use href="#r" transform="rotate(157.5)"/></g>
+      <circle r="20" fill="#f2b705"/>
+    </g>
+    <g fill="#5d9fd6"><rect x="0" y="170" width="140" height="60"/><rect x="300" y="160" width="60" height="70"/><rect x="460" y="150" width="50" height="80"/><rect x="610" y="165" width="190" height="65"/><rect x="40" y="150" width="50" height="30"/><rect x="650" y="145" width="60" height="30"/></g>
+    <g fill="#2a6fae">
+      <rect x="520" y="122" width="80" height="108"/><rect x="535" y="88" width="50" height="36"/><rect x="546" y="62" width="28" height="28"/>
+      <path d="M550 62 Q560 42 570 62Z"/><rect x="558.5" y="24" width="3" height="24"/>
+    </g>
+    <g fill="#fff" opacity=".28"><rect x="528" y="130" width="3" height="96"/><rect x="541" y="94" width="3" height="28"/><rect x="551" y="66" width="2" height="22"/><g id="wn"><rect x="540" y="135" width="6" height="8"/><rect x="556" y="135" width="6" height="8"/><rect x="572" y="135" width="6" height="8"/><rect x="588" y="135" width="6" height="8"/></g><use href="#wn" y="18"/><use href="#wn" y="36"/><use href="#wn" y="54"/><use href="#wn" y="72"/></g>
+    <rect x="0" y="226" width="800" height="34" fill="#d8ccb0"/>
+    <g stroke="#c4b693" stroke-width="1.5"><path d="M0 238H800M0 250H800"/></g>
+    <use href="#palm" x="110" y="228"/><use href="#palm" x="318" y="228" transform="scale(1)"/><use href="#palm" x="640" y="228"/>
+    <g>
+      <rect x="146" y="118" width="148" height="112" fill="url(#stone)"/>
+      <rect x="140" y="110" width="160" height="10" fill="#c9b98f"/>
+      <rect x="186" y="88" width="68" height="24" fill="url(#stone)"/><rect x="182" y="84" width="76" height="6" fill="#c9b98f"/>
+      <rect x="156" y="124" width="14" height="106" fill="#f6eed8" opacity=".7"/><rect x="270" y="124" width="14" height="106" fill="#bfae86" opacity=".6"/>
+      <path d="M192 230V176A28 28 0 0 1 248 176V230Z" fill="#5b4a33"/>
+      <path d="M186 230V176A34 34 0 0 1 254 176V230" fill="none" stroke="#c9b98f" stroke-width="5"/>
+      <g stroke="#cdbd96" stroke-width="1"><path d="M146 140H186M254 140H294M146 160H186M254 160H294M146 180H186M254 180H294M146 200H186M254 200H294"/></g>
+    </g>
+    <g>
+      <rect x="338" y="214" width="134" height="16" fill="#9aa3ad"/><rect x="352" y="200" width="106" height="16" fill="url(#gran)"/>
+      <rect x="370" y="138" width="70" height="64" fill="url(#gran)"/><rect x="370" y="138" width="4" height="64" fill="#dfe5ea" opacity=".7"/>
+      <rect x="364" y="130" width="82" height="10" fill="#a9b2bb"/>
+      <g transform="translate(352 131) scale(0.76)" fill="url(#bronze)">
+        <ellipse cx="72" cy="-58" rx="44" ry="19"/>
+        <path d="M36-66 L18-100 L32-106 L56-70Z"/><path d="M18-100 L2-86 L6-80 L26-92 L32-106Z"/><path d="M28-106 L30-115 L34-105Z"/>
+        <rect x="100" y="-50" width="7" height="50"/><rect x="111" y="-48" width="7" height="46"/><rect x="40" y="-50" width="7" height="50"/>
+        <path d="M50-48 L58-48 L54-26 L40-18 L36-23 L48-30Z"/>
+        <path d="M112-66 C130-62 131-40 125-20 L118-22 C122-40 120-55 110-60Z"/>
+        <path d="M64-74 L84-74 L82-110 L66-110Z"/><path d="M66-76 L84-76 L80-50 L72-50Z"/>
+        <path d="M82-104 L96-92 L94-88 L80-96Z"/>
+        <circle cx="74" cy="-118" r="8"/>
+        <path d="M66-110 L60-80 L70-78 L72-108Z" opacity=".85"/>
+      </g>
+      <g transform="translate(352 131) scale(0.76)" fill="#9fc2a6" opacity=".35"><path d="M66-108 L68-76 L70-76 L69-108Z"/><path d="M34-62 C50-76 90-78 110-68 C90-74 52-72 34-62Z"/></g>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <div class="from">
+    <span id="fromL" class="fl">Estoy en</span>
+    <button id="fromBtn" type="button" class="pick" aria-haspopup="dialog"><span id="fromTx"></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <p class="note" id="fromN">Distancias en línea recta desde el punto elegido; el tiempo es aproximado.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-places" aria-selected="true">Lugares</button>
+    <button role="tab" id="t-route" aria-selected="false">Recorrido por la Rambla</button>
+    <button role="tab" id="t-rest" aria-selected="false">Restaurantes</button>
+    <button role="tab" id="t-food" aria-selected="false">Comida</button>
+    <button role="tab" id="t-cult" aria-selected="false">Cultura</button>
+    <button role="tab" id="t-info" aria-selected="false">Info útil</button>
+  </div>
+
+  <section id="v-places">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Buscar">
+    </div>
+    <div class="chips">
+      <button class="chip" data-f="all" aria-pressed="true">Todo</button>
+      <button class="chip" data-f="mvd" aria-pressed="false">Montevideo</button>
+      <button class="chip" data-f="int" aria-pressed="false">Interior</button>
+      <button class="chip" data-f="shop" aria-pressed="false">Shoppings</button>
+      <button class="chip" data-f="near" aria-pressed="false">Más cerca</button>
+    </div>
+    <div class="grid" id="places"></div>
+  </section>
+  <section id="v-route" hidden>
+    <div class="rhead">
+      <h2 id="rtT">Del aeropuerto al Puerto de Montevideo por la Rambla</h2>
+      <p id="rtS"></p>
+      <p class="tip" id="rtTip"></p>
+    </div>
+    <aside class="river" id="river"></aside>
+    <ol class="route" id="route"></ol>
+  </section>
+  <section id="v-rest" hidden>
+    <div class="bar">
+      <input id="rq" type="search" placeholder="Buscar restaurante">
+      <select id="rt" aria-label="Tipo"></select>
+    </div>
+    <p class="note" id="rnote" style="margin:-6px 2px 12px"></p>
+    <div class="grid" id="rests"></div>
+    <form id="addf" class="card addf">
+      <h3 id="addT">Agregar un restaurante</h3>
+      <label><span id="l-mn">Nombre</span><input id="mn" required maxlength="60"></label>
+      <div class="row2">
+        <label><span id="l-mz">Barrio o ciudad</span><select id="mz"></select></label>
+        <label><span id="l-mt">Tipo</span><select id="mt"></select></label>
+        <label><span id="l-mp">Precio</span><select id="mp"><option value="1">$</option><option value="2" selected>$$</option><option value="3">$$$</option></select></label>
+      </div>
+      <label><span id="l-md">Comentario (opcional)</span><input id="md" maxlength="140"></label>
+      <div class="acts"><button class="btn go" type="submit" id="addB">Agregar</button><button class="btn say" type="button" id="copyB">Copiar mi lista</button></div>
+      <p class="note" id="copyMsg" role="status"></p>
+      <textarea id="copyTx" readonly hidden></textarea>
+    </form>
+  </section>
+  <section id="v-food" hidden><div class="grid" id="food"></div></section>
+  <section id="v-cult" hidden>
+    <div class="rhead"><h2 id="cuT">Candombe y Carnaval</h2><p id="cuS"></p></div>
+    <div class="grid" id="cult"></div>
+  </section>
+  <section id="v-info" hidden><div class="info" id="info"></div></section>
+</main>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheetIn">
+    <div class="sheetHd"><h3 id="sheetT">¿Dónde estás?</h3><button id="sheetX" class="x" type="button" aria-label="Cerrar">✕</button></div>
+    <div id="sheetList" class="sheetList"></div>
+  </div>
+</div>
+<footer><span id="foot"></span><br><span id="priv"></span></footer>
+
+<script>
+{
+const T={
+es:{sub:"Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito",fromL:"Estoy en",fromN:"Distancias en línea recta desde el punto elegido; el tiempo es aproximado.",places:"Lugares",food:"Comida",info:"Info útil",q:"Buscar un lugar",all:"Todo",mvd:"Montevideo",int:"Interior",near:"Más cerca",go:"Cómo llegar",say:"Escuchar",stop:"Parar",walk:"a pie",car:"en auto",min:"min",h:"h",empty:"No hay lugares con esa búsqueda.",where:"Dónde probarlo",foot:"Horarios y precios de entradas cambian: confirmalos antes de ir.",priv:"Las visitas se cuentan de forma anónima, sin nombres ni datos personales. Tu ubicación se usa solo en tu celular y no se guarda."},
+en:{sub:"The places, outings and food you can't miss in our little country",fromL:"I'm at",fromN:"Straight-line distances from the chosen point; times are approximate.",places:"Places",food:"Food",info:"Good to know",q:"Search a place",all:"All",mvd:"Montevideo",int:"Countryside",near:"Nearest",go:"Directions",say:"Listen",stop:"Stop",walk:"walking",car:"by car",min:"min",h:"h",empty:"No places match that search.",where:"Where to try it",foot:"Opening hours and ticket prices change: check before you go.",priv:"Visits are counted anonymously, with no names or personal data. Your location is used only on your phone and never stored."},
+pt:{sub:"Os lugares, os passeios e as comidas que você não pode perder no nosso paisito",fromL:"Estou em",fromN:"Distâncias em linha reta a partir do ponto escolhido; o tempo é aproximado.",places:"Lugares",food:"Comida",info:"Dicas úteis",q:"Buscar um lugar",all:"Tudo",mvd:"Montevidéu",int:"Interior",near:"Mais perto",go:"Como chegar",say:"Ouvir",stop:"Parar",walk:"a pé",car:"de carro",min:"min",h:"h",empty:"Nenhum lugar com essa busca.",where:"Onde provar",foot:"Horários e preços de ingressos mudam: confirme antes de ir.",priv:"As visitas são contadas de forma anônima, sem nomes nem dados pessoais. Sua localização é usada só no seu celular e não é guardada."}
+};
+T.es.gps="Usar mi ubicación (GPS)";T.en.gps="Use my location (GPS)";T.pt.gps="Usar minha localização (GPS)";
+T.es.gpsOn="📍 Mi ubicación";T.en.gpsOn="📍 My location";T.pt.gpsOn="📍 Minha localização";
+T.es.gpsWait="Buscando tu ubicación…";T.en.gpsWait="Finding your location…";T.pt.gpsWait="Procurando sua localização…";
+T.es.gpsErr="No pude obtener tu ubicación. Revisá que el GPS esté activado o elegí un lugar de la lista.";T.en.gpsErr="Couldn't get your location. Check that location is on, or pick a place from the list.";T.pt.gpsErr="Não consegui obter sua localização. Verifique se o GPS está ativado ou escolha um lugar da lista.";
+T.es.pick="¿Dónde estás?";T.en.pick="Where are you?";T.pt.pick="Onde você está?";
+T.es.shop="Shoppings";T.en.shop="Malls";T.pt.shop="Shoppings";
+Object.assign(T.es,{fxT:"Cotización del dólar, euro y real",fxB:"Compra",fxV:"Venta",fxTip:"Precios de referencia en pesos uruguayos al {d}. Cambian todos los días. Cuando cambiás tu moneda por pesos, te pagan el precio de compra.",fxQ:"Tengo",fxM:"Moneda",fxSrc:"Calculado con el precio de compra de referencia. El valor real depende del banco o casa de cambio.",fxLink:"Ver cotización de hoy (BROU)"});
+Object.assign(T.en,{fxT:"Dollar, euro and real exchange rates",fxB:"Buy",fxV:"Sell",fxTip:"Reference rates in Uruguayan pesos as of {d}. They change daily. When you change your money into pesos, you get the 'buy' rate.",fxQ:"I have",fxM:"Currency",fxSrc:"Calculated with the reference buy rate. The actual amount depends on the bank or exchange house.",fxLink:"Today's rates (BROU bank)"});
+Object.assign(T.pt,{fxT:"Cotação do dólar, euro e real",fxB:"Compra",fxV:"Venda",fxTip:"Valores de referência em pesos uruguaios em {d}. Mudam todos os dias. Quando você troca sua moeda por pesos, recebe o valor de compra.",fxQ:"Tenho",fxM:"Moeda",fxSrc:"Calculado com o valor de compra de referência. O valor real depende do banco ou casa de câmbio.",fxLink:"Cotação de hoje (BROU)"});
+T.es.hist="La historia del chivito";T.en.hist="The story of the chivito";T.pt.hist="A história do chivito";
+Object.assign(T.es,{cult:"Cultura",cuT:"Candombe, Carnaval y tango",cuS:"Las costumbres y la música que hacen a Uruguay."});
+Object.assign(T.en,{cult:"Culture",cuT:"Candombe, Carnival and tango",cuS:"The traditions and music that make Uruguay."});
+Object.assign(T.pt,{cult:"Cultura",cuT:"Candombe, Carnaval e tango",cuS:"Os costumes e a música que fazem o Uruguai."});
+Object.assign(T.es,{route:"Recorrido por la Rambla",rtT:"Del aeropuerto al Puerto de Montevideo por la Rambla",rtS:"Todo lo que vas viendo en el camino, en orden, con los km aproximados desde el aeropuerto.",rtTip:"Sentate del lado izquierdo: el río va a tu izquierda en todo el trayecto.",riv:"Río a la izquierda",beach:"Playa",kmA:"desde el aeropuerto",total:"Unos {k} km, entre 35 y 50 minutos según el tránsito."});
+Object.assign(T.en,{route:"Rambla route",rtT:"From the airport to the Port of Montevideo along the Rambla",rtS:"Everything you pass on the way, in order, with approximate km from the airport.",rtTip:"Sit on the left: the river is on your left the whole way.",riv:"River on the left",beach:"Beach",kmA:"from the airport",total:"About {k} km, 35 to 50 minutes depending on traffic."});
+Object.assign(T.pt,{route:"Trajeto pela Rambla",rtT:"Do aeroporto ao Porto de Montevidéu pela Rambla",rtS:"Tudo o que você vê no caminho, em ordem, com os km aproximados desde o aeroporto.",rtTip:"Sente do lado esquerdo: o rio fica à sua esquerda durante todo o trajeto.",riv:"Rio à esquerda",beach:"Praia",kmA:"do aeroporto",total:"Cerca de {k} km, de 35 a 50 minutos conforme o trânsito."});
+Object.assign(T.es,{rest:"Restaurantes",rq:"Buscar restaurante",alltypes:"Todos los tipos",byyou:"Agregado por vos",del:"Borrar",addT:"Agregar un restaurante",mn:"Nombre",mz:"Barrio o ciudad",mt:"Tipo",mp:"Precio",md:"Comentario (opcional)",add:"Agregar",copy:"Copiar mi lista",copied:"Lista copiada. Pegámela en el chat y la sumo a la guía.",nocopy:"No se pudo copiar. Seleccioná el texto de abajo:",rnote:"Ordenados del más cerca al más lejos. Confirmá horarios antes de ir: en el Mercado del Puerto la mayoría abre sobre todo al mediodía."});
+Object.assign(T.en,{rest:"Restaurants",rq:"Search restaurants",alltypes:"All types",byyou:"Added by you",del:"Delete",addT:"Add a restaurant",mn:"Name",mz:"Neighbourhood or town",mt:"Type",mp:"Price",md:"Comment (optional)",add:"Add",copy:"Copy my list",copied:"List copied.",nocopy:"Couldn't copy. Select the text below:",rnote:"Sorted nearest first. Check opening hours: most Mercado del Puerto grills focus on lunch."});
+Object.assign(T.pt,{rest:"Restaurantes",rq:"Buscar restaurante",alltypes:"Todos os tipos",byyou:"Adicionado por você",del:"Apagar",addT:"Adicionar um restaurante",mn:"Nome",mz:"Bairro ou cidade",mt:"Tipo",mp:"Preço",md:"Comentário (opcional)",add:"Adicionar",copy:"Copiar minha lista",copied:"Lista copiada.",nocopy:"Não foi possível copiar. Selecione o texto abaixo:",rnote:"Ordenados do mais perto ao mais longe. Confirme horários: no Mercado del Puerto a maioria abre sobretudo no almoço."});
+const G={arr:{es:"Llegadas",en:"Arrivals",pt:"Chegadas"},mvd:{es:"Barrios de Montevideo",en:"Montevideo neighbourhoods",pt:"Bairros de Montevidéu"},shop:{es:"Shoppings",en:"Malls",pt:"Shoppings"},cos:{es:"Costa y Canelones",en:"Coast and Canelones",pt:"Costa e Canelones"},int:{es:"Interior",en:"Countryside",pt:"Interior"}};
+const s=(es,en,pt)=>({es,en:en||es,pt:pt||es});
+const FROM=[
+{g:"arr",n:s("Aeropuerto de Carrasco","Carrasco Airport","Aeroporto de Carrasco"),lat:-34.8384,lng:-56.0308},
+{g:"arr",n:s("Puerto (Buquebus)","Port (Buquebus ferry)","Porto (Buquebus)"),lat:-34.9035,lng:-56.2120},
+{g:"arr",n:s("Terminal Tres Cruces","Tres Cruces bus station","Rodoviária Tres Cruces"),lat:-34.8939,lng:-56.1662},
+{g:"mvd",n:s("Plaza Independencia","Plaza Independencia","Praça Independência"),lat:-34.9066,lng:-56.1995},
+{g:"mvd",n:s("Ciudad Vieja","Old Town (Ciudad Vieja)","Cidade Velha"),lat:-34.9070,lng:-56.2060},
+{g:"mvd",n:s("Centro (18 de Julio)","Downtown (18 de Julio)","Centro (18 de Julio)"),lat:-34.9055,lng:-56.1880},
+{g:"mvd",n:s("Cordón"),lat:-34.9010,lng:-56.1760},
+{g:"mvd",n:s("Parque Rodó"),lat:-34.9120,lng:-56.1640},
+{g:"mvd",n:s("Punta Carretas"),lat:-34.9230,lng:-56.1590},
+{g:"mvd",n:s("Pocitos"),lat:-34.9110,lng:-56.1480},
+{g:"mvd",n:s("Buceo"),lat:-34.9030,lng:-56.1330},
+{g:"mvd",n:s("Malvín"),lat:-34.8950,lng:-56.1050},
+{g:"mvd",n:s("Punta Gorda"),lat:-34.8970,lng:-56.0790},
+{g:"mvd",n:s("Carrasco"),lat:-34.8880,lng:-56.0590},
+{g:"mvd",n:s("Parque Batlle"),lat:-34.8960,lng:-56.1560},
+{g:"mvd",n:s("Prado"),lat:-34.8650,lng:-56.2000},
+{g:"shop",n:s("Montevideo Shopping"),lat:-34.9028,lng:-56.1361},
+{g:"shop",n:s("Punta Carretas Shopping"),lat:-34.9230,lng:-56.1590},
+{g:"shop",n:s("Tres Cruces Shopping"),lat:-34.8939,lng:-56.1662},
+{g:"shop",n:s("Nuevocentro Shopping"),lat:-34.8690,lng:-56.1690},
+{g:"shop",n:s("Portones Shopping"),lat:-34.8790,lng:-56.0800},
+{g:"shop",n:s("Costa Urbana Shopping"),lat:-34.8390,lng:-55.9950},
+{g:"cos",n:s("Ciudad de la Costa"),lat:-34.8300,lng:-55.9700},
+{g:"cos",n:s("Atlántida"),lat:-34.7720,lng:-55.7570},
+{g:"int",n:s("Colonia del Sacramento"),lat:-34.4710,lng:-57.8440},
+{g:"int",n:s("Piriápolis"),lat:-34.8640,lng:-55.2740},
+{g:"int",n:s("Punta del Este"),lat:-34.9620,lng:-54.9480}
+];
+const TY={par:s("Parrilla","Grill","Churrasco"),chi:s("Chivitos","Chivitos","Chivitos"),pan:s("Panchos y minutas","Hot dogs & quick bites","Cachorro-quente e lanches"),caf:s("Café / bar","Café / bar","Café / bar"),pes:s("Pescados","Seafood","Peixes"),piz:s("Pizza y fainá","Pizza & fainá","Pizza e fainá"),gou:s("Cocina de autor","Fine dining","Cozinha de autor"),otr:s("Otro","Other","Outro")};
+const R=[
+{n:"El Palenque",z:"Mercado del Puerto",ty:"par",p:3,lat:-34.9067,lng:-56.2131,d:s("Una de las parrillas más conocidas del Mercado. Lo mejor es sentarse en la barra frente a la parrilla.","One of the market's best-known grills. Sit at the counter facing the fire.","Uma das churrascarias mais conhecidas do Mercado. O melhor é sentar no balcão diante da grelha.")},
+{n:"Cabaña Verónica",z:"Mercado del Puerto",ty:"par",p:2,lat:-34.9066,lng:-56.2129,d:s("Parrilla clásica del Mercado, a leña y con porciones abundantes.","Classic wood-fired market grill with big portions.","Churrasco clássico do Mercado, na lenha e com porções fartas.")},
+{n:"Es Mercat",z:"Ciudad Vieja",ty:"pes",p:3,lat:-34.9072,lng:-56.2122,d:s("Pescados y mariscos al lado del Mercado del Puerto.","Fish and seafood next to the port market.","Peixes e frutos do mar ao lado do Mercado del Puerto.")},
+{n:"Café Brasilero",z:"Ciudad Vieja",ty:"caf",p:1,lat:-34.9067,lng:-56.2050,d:s("Café histórico de 1877, de los más antiguos de la ciudad.","A historic café from 1877, one of the city's oldest.","Café histórico de 1877, um dos mais antigos da cidade.")},
+{n:"Bar Facal",z:"Centro",ty:"caf",p:2,lat:-34.9050,lng:-56.1910,d:s("Bar tradicional sobre 18 de Julio, ideal para un café o un chivito.","A traditional bar on 18 de Julio, good for a coffee or a chivito.","Bar tradicional na 18 de Julio, ótimo para um café ou um chivito.")},
+{n:"La Pasiva",z:"Centro · Ciudad Vieja · Pocitos · Tres Cruces · Carrasco",ty:"pan",p:1,lat:-34.9050,lng:-56.1905,
+ locs:[[-34.9050,-56.1905],[-34.9065,-56.2035],[-34.9105,-56.1535],[-34.8939,-56.1662],[-34.8790,-56.0800],[-34.9590,-54.9420]],
+ d:s("Clásico uruguayo con varios locales. Famoso por sus panchos con la mostaza especial de la casa; también chivitos y pizza.","A Uruguayan classic with several branches. Famous for hot dogs with its special house mustard; also chivitos and pizza.","Clássico uruguaio com várias lojas. Famoso pelos cachorros-quentes com a mostarda especial da casa; também chivitos e pizza.")},
+{n:"La Pulpería",z:"Punta Carretas",ty:"par",p:2,lat:-34.9195,lng:-56.1570,d:s("Parrillita chica de esquina, muy querida por los locales.","A small corner grill much loved by locals.","Pequena churrascaria de esquina, muito querida pelos locais.")},
+{n:"La Perdiz",z:"Punta Carretas",ty:"par",p:2,lat:-34.9230,lng:-56.1540,d:s("Parrilla de barrio con fama de buena carne. Conviene ir temprano.","A neighbourhood grill known for great meat. Go early.","Churrascaria de bairro famosa pela carne. Vá cedo.")},
+{n:"La Otra",z:"Punta Carretas",ty:"par",p:2,lat:-34.9180,lng:-56.1580,d:s("Parrilla grande y clásica de Punta Carretas.","A big classic grill in Punta Carretas.","Churrascaria grande e clássica de Punta Carretas.")},
+{n:"Chivitería Marcos",z:"Pocitos · Malvín · Carrasco",ty:"chi",p:2,lat:-34.9020,lng:-56.1500,d:s("Chivitos abundantes a precio justo. El completo alcanza para dos.","Generous chivitos at fair prices. One 'completo' feeds two.","Chivitos fartos a preço justo. O completo serve dois.")},
+{n:"La Casa Violeta",z:"Buceo",ty:"pes",p:3,lat:-34.9080,lng:-56.1370,d:s("Frente al Puertito del Buceo, con carnes y pescados.","Facing the Buceo harbour, with meat and fish.","De frente para o Porto do Buceo, com carnes e peixes.")},
+{n:"Bar Arocena",z:"Carrasco",ty:"chi",p:2,lat:-34.8880,lng:-56.0580,d:s("Clásico de Carrasco para comer chivito, abierto hasta tarde.","A Carrasco classic for chivitos, open late.","Clássico de Carrasco para chivito, aberto até tarde.")},
+{n:"García",z:"Carrasco",ty:"par",p:3,lat:-34.8870,lng:-56.0560,d:s("Parrilla elegante, para una cena especial.","An upmarket grill for a special dinner.","Churrascaria elegante, para um jantar especial.")},
+{n:"La Bodeguita",z:"Colonia del Sacramento",ty:"piz",p:2,lat:-34.4720,lng:-57.8500,d:s("Pizza y deck con vista al río en el Barrio Histórico.","Pizza and a river-view deck in the Historic Quarter.","Pizza e deck com vista para o rio no Bairro Histórico.")},
+{n:"Charco Bistró",z:"Colonia del Sacramento",ty:"gou",p:3,lat:-34.4718,lng:-57.8510,d:s("Cocina de autor en el casco histórico de Colonia.","Chef-driven food in Colonia's old town.","Cozinha de autor no centro histórico de Colônia.")},
+{n:"La Josefina Chivitería",z:"Colonia del Sacramento",ty:"chi",p:1,lat:-34.4700,lng:-57.8460,d:s("Chivitos sencillos y económicos en Colonia.","Simple, budget-friendly chivitos in Colonia.","Chivitos simples e baratos em Colônia.")},
+{n:"Lo de Tere",z:"Punta del Este",ty:"gou",p:3,lat:-34.9600,lng:-54.9500,d:s("Restaurante clásico frente al puerto de Punta del Este.","A classic restaurant facing the Punta del Este harbour.","Restaurante clássico de frente para o porto de Punta del Este.")},
+{n:"Cuatro Mares",z:"Punta del Este",ty:"pes",p:3,lat:-34.9500,lng:-54.9300,d:s("Pescados y mariscos en Punta del Este.","Fish and seafood in Punta del Este.","Peixes e frutos do mar em Punta del Este.")}
+];
+const P=[
+{n:"Plaza Independencia",r:"mvd",z:"Centro",lat:-34.9066,lng:-56.1995,
+ d:{es:"La plaza principal de Montevideo, con la estatua de Artigas y su mausoleo debajo. Une el Centro con la Ciudad Vieja por la Puerta de la Ciudadela.",en:"Montevideo's main square, with the statue of Artigas and his mausoleum underneath. The Ciudadela Gate links it to the Old Town.",pt:"A praça principal de Montevidéu, com a estátua de Artigas e seu mausoléu embaixo. A Porta da Cidadela a liga à Cidade Velha."},
+ t:{es:"Bajá al mausoleo: es gratis y hay guardia de honor.",en:"Go down to the mausoleum: it's free and has an honour guard.",pt:"Desça ao mausoléu: é grátis e tem guarda de honra."}},
+{n:"Palacio Salvo",r:"mvd",z:"Centro",lat:-34.9061,lng:-56.1988,
+ d:{es:"Inaugurado en 1928, fue el edificio más alto de Sudamérica. Es el símbolo del perfil de la ciudad.",en:"Opened in 1928, it was once the tallest building in South America and is the city's skyline icon.",pt:"Inaugurado em 1928, já foi o prédio mais alto da América do Sul. É o símbolo da cidade."},
+ t:{es:"Hay visitas guiadas a la torre con vista a la bahía.",en:"Guided tours go up the tower for bay views.",pt:"Há visitas guiadas à torre com vista para a baía."}},
+{n:"Teatro Solís",r:"mvd",z:"Centro",lat:-34.9073,lng:-56.2003,
+ d:{es:"El teatro principal del país, abierto en 1856. Ópera, ballet y conciertos en una sala de época.",en:"The country's main theatre, opened in 1856. Opera, ballet and concerts in a historic hall.",pt:"O principal teatro do país, aberto em 1856. Ópera, balé e concertos numa sala histórica."},
+ t:{es:"Hacé la visita guiada aunque no vayas a una función.",en:"Take the guided tour even if you don't see a show.",pt:"Faça a visita guiada mesmo sem assistir a um espetáculo."}},
+{n:"Ciudad Vieja",r:"mvd",z:"Ciudad Vieja",lat:-34.9070,lng:-56.2050,
+ d:{es:"El casco histórico: la peatonal Sarandí, la Plaza Matriz, la Catedral, cafés, museos y edificios coloniales.",en:"The historic quarter: Sarandí pedestrian street, Plaza Matriz, the Cathedral, cafés, museums and colonial buildings.",pt:"O centro histórico: o calçadão Sarandí, a Praça Matriz, a Catedral, cafés, museus e prédios coloniais."},
+ t:{es:"Recorrela de día y a pie desde la Plaza Independencia.",en:"Explore it on foot by day, starting at Plaza Independencia.",pt:"Percorra a pé durante o dia, saindo da Praça Independência."}},
+{n:"Museo Torres García",r:"mvd",z:"Ciudad Vieja",lat:-34.9068,lng:-56.2045,
+ d:{es:"Dedicado a Joaquín Torres García, autor del famoso mapa de América invertida.",en:"Devoted to Joaquín Torres García, creator of the famous upside-down map of South America.",pt:"Dedicado a Joaquín Torres García, autor do famoso mapa da América invertida."},
+ t:{es:"Queda sobre la peatonal Sarandí.",en:"It's right on Sarandí pedestrian street.",pt:"Fica no calçadão Sarandí."}},
+{n:"Mercado del Puerto",r:"mvd",z:"Ciudad Vieja",lat:-34.9067,lng:-56.2131,
+ d:{es:"Estructura de hierro de 1868 llena de parrillas. El lugar clásico para comer asado.",en:"An 1868 iron market hall packed with grill restaurants. The classic place for an asado.",pt:"Estrutura de ferro de 1868 cheia de churrascarias. O lugar clássico para comer asado."},
+ t:{es:"Pedí un medio y medio para acompañar.",en:"Order a 'medio y medio' to go with it.",pt:"Peça um 'medio y medio' para acompanhar."}},
+{n:"Rambla y Pocitos",r:"mvd",z:"Pocitos",lat:-34.9145,lng:-56.1520,
+ d:{es:"Más de 20 km de paseo junto al Río de la Plata. En Pocitos está la playa urbana y las letras de Montevideo.",en:"Over 20 km of promenade along the Río de la Plata. Pocitos has the city beach and the Montevideo letters.",pt:"Mais de 20 km de calçadão à beira do Rio da Prata. Em Pocitos ficam a praia urbana e as letras de Montevidéu."},
+ t:{es:"Al atardecer se llena de gente tomando mate.",en:"At sunset it fills with locals drinking mate.",pt:"No fim de tarde fica cheia de gente tomando mate."}},
+{n:"Parque Rodó",r:"mvd",z:"Parque Rodó",lat:-34.9135,lng:-56.1660,
+ d:{es:"Parque con lago, juegos, playa Ramírez cerca y el Museo Nacional de Artes Visuales.",en:"A park with a lake, rides, nearby Ramírez beach and the National Museum of Visual Arts.",pt:"Parque com lago, brinquedos, a praia Ramírez ao lado e o Museu Nacional de Artes Visuais."},
+ t:{es:"Los domingos hay feria en la zona.",en:"There's a street market nearby on Sundays.",pt:"Aos domingos há feira na região."}},
+{n:"Feria de Tristán Narvaja",r:"mvd",z:"Cordón",lat:-34.9020,lng:-56.1770,
+ d:{es:"La feria más famosa de Montevideo, todos los domingos sobre la calle Tristán Narvaja, saliendo de 18 de Julio. Antigüedades, libros usados, discos, ropa, herramientas, frutas y verduras: hay de todo.",en:"Montevideo's most famous street market, every Sunday on Tristán Narvaja street, just off 18 de Julio. Antiques, used books, records, clothes, tools, fruit and veg: you'll find a bit of everything.",pt:"A feira mais famosa de Montevidéu, todo domingo na rua Tristán Narvaja, saindo da 18 de Julio. Antiguidades, livros usados, discos, roupas, ferramentas, frutas e verduras: tem de tudo."},
+ t:{es:"Solo los domingos, de mañana hasta media tarde. Andá temprano y cuidá tus cosas entre la gente.",en:"Sundays only, from morning to mid-afternoon. Go early and keep an eye on your belongings in the crowd.",pt:"Só aos domingos, de manhã até o meio da tarde. Vá cedo e cuide dos seus pertences na multidão."}},
+{n:"Estadio Centenario",r:"mvd",z:"Parque Batlle",lat:-34.8945,lng:-56.1530,
+ d:{es:"Construido para el Mundial de 1930, donde se jugó la primera final de la historia. Adentro está el Museo del Fútbol.",en:"Built for the 1930 World Cup, host of the first final ever. The Football Museum is inside.",pt:"Construído para a Copa de 1930, palco da primeira final da história. Dentro fica o Museu do Futebol."},
+ t:{es:"El museo te deja subir a la Torre de los Homenajes.",en:"The museum lets you up the Torre de los Homenajes.",pt:"O museu permite subir à Torre dos Homenagens."}},
+{n:"Palacio Legislativo",r:"mvd",z:"Aguada",lat:-34.8912,lng:-56.1872,
+ d:{es:"Sede del Parlamento, inaugurado en 1925, todo en mármol. Uno de los edificios más lindos de la ciudad.",en:"Seat of Parliament, opened in 1925 and clad in marble. One of the city's finest buildings.",pt:"Sede do Parlamento, inaugurado em 1925, todo em mármore. Um dos prédios mais bonitos da cidade."},
+ t:{es:"Tiene visitas guiadas en varios idiomas.",en:"Guided tours are offered in several languages.",pt:"Tem visitas guiadas em vários idiomas."}},
+{n:"Cerro de Montevideo",r:"mvd",z:"Cerro",lat:-34.8889,lng:-56.2600,
+ d:{es:"El cerro que le da nombre a la ciudad, con la Fortaleza General Artigas y vista de toda la bahía.",en:"The hill that gave the city its name, topped by the General Artigas Fortress with views over the bay.",pt:"O morro que dá nome à cidade, com a Fortaleza General Artigas e vista de toda a baía."},
+ t:{es:"Mejor ir en auto o taxi.",en:"Best reached by car or taxi.",pt:"Melhor ir de carro ou táxi."}},
+{n:"Tres Cruces Shopping",r:"shop",z:"Tres Cruces",lat:-34.8939,lng:-56.1662,
+ d:s("Shopping pegado a la terminal de ómnibus. El más práctico si estás en el Centro o llegás en ómnibus.","A mall attached to the main bus station. Handy if you're downtown or arriving by bus.","Shopping colado à rodoviária. O mais prático se você está no Centro ou chega de ônibus."),
+ t:s("Ideal para hacer tiempo antes de un viaje.","Perfect to kill time before a bus trip.","Ideal para esperar antes de uma viagem.")},
+{n:"Montevideo Shopping",r:"shop",z:"Buceo",lat:-34.9028,lng:-56.1361,
+ d:s("El primer shopping de la ciudad, en el Buceo, frente al World Trade Center.","The city's first mall, in Buceo, facing the World Trade Center.","O primeiro shopping da cidade, no Buceo, em frente ao World Trade Center."),
+ t:s("Cerca de la rambla de Pocitos y del Puertito del Buceo.","Close to the Pocitos promenade and Buceo harbour.","Perto da orla de Pocitos e do Porto do Buceo.")},
+{n:"Punta Carretas Shopping",r:"shop",z:"Punta Carretas",lat:-34.9230,lng:-56.1590,
+ d:s("Shopping armado en el edificio de la antigua cárcel de Punta Carretas, a pasos de la rambla.","A mall built inside the old Punta Carretas prison, steps from the promenade.","Shopping instalado no prédio da antiga prisão de Punta Carretas, a poucos passos da orla."),
+ t:s("Combinalo con un paseo hasta el faro de Punta Carretas.","Pair it with a walk to the Punta Carretas lighthouse.","Combine com um passeio até o farol de Punta Carretas.")},
+{n:"Nuevocentro Shopping",r:"shop",z:"Jacinto Vera",lat:-34.8690,lng:-56.1690,
+ d:s("Shopping moderno en Bulevar Artigas y Luis Alberto de Herrera.","A modern mall at Bulevar Artigas and Luis Alberto de Herrera.","Shopping moderno na Bulevar Artigas com Luis Alberto de Herrera."),
+ t:s("Más de barrio, menos turístico.","More local, less touristy.","Mais de bairro, menos turístico.")},
+{n:"Portones Shopping",r:"shop",z:"Carrasco",lat:-34.8790,lng:-56.0800,
+ d:s("El shopping de la zona de Carrasco, sobre Avenida Italia. Es el más cercano al aeropuerto.","The Carrasco-area mall on Avenida Italia, the closest to the airport.","O shopping da região de Carrasco, na Avenida Italia, o mais perto do aeroporto."),
+ t:s("Bueno para compras de último momento antes del vuelo.","Good for last-minute shopping before your flight.","Bom para compras de última hora antes do voo.")},
+{n:"Costa Urbana Shopping",r:"shop",z:"Ciudad de la Costa",lat:-34.8390,lng:-55.9950,
+ d:s("Shopping de Ciudad de la Costa, en Canelones, a pocos minutos del aeropuerto.","Ciudad de la Costa's mall in Canelones, minutes from the airport.","Shopping de Ciudad de la Costa, em Canelones, a poucos minutos do aeroporto."),
+ t:s("Práctico si te alojás en la Costa de Oro.","Handy if you're staying on the Costa de Oro.","Prático se você se hospeda na Costa de Oro.")},
+{n:"Punta Shopping",r:"shop",z:"Punta del Este",lat:-34.9390,lng:-54.9330,
+ d:s("El shopping principal de Punta del Este, con cine, patio de comidas y supermercado.","Punta del Este's main mall, with cinema, food court and supermarket.","O principal shopping de Punta del Este, com cinema, praça de alimentação e supermercado."),
+ t:s("Salvador en un día de lluvia en la playa.","A lifesaver on a rainy beach day.","Salvação num dia de chuva na praia.")},
+{n:"Colonia del Sacramento",r:"int",z:"Colonia",lat:-34.4710,lng:-57.8440,
+ d:{es:"Fundada por portugueses en 1680. Su Barrio Histórico es Patrimonio de la Humanidad: calles de piedra, faro y la Calle de los Suspiros.",en:"Founded by the Portuguese in 1680. Its Historic Quarter is a UNESCO World Heritage Site: cobbled streets, a lighthouse and the Calle de los Suspiros.",pt:"Fundada por portugueses em 1680. O Bairro Histórico é Patrimônio da Humanidade: ruas de pedra, farol e a Calle de los Suspiros."},
+ t:{es:"Quedate hasta el atardecer sobre el río.",en:"Stay for the sunset over the river.",pt:"Fique até o pôr do sol sobre o rio."}},
+{n:"Punta del Este",r:"int",z:"Maldonado",lat:-34.9560,lng:-54.9380,
+ d:{es:"El balneario más famoso del país. En la Playa Brava está La Mano (Los Dedos), la escultura más fotografiada.",en:"Uruguay's most famous resort. La Mano (The Hand) sculpture on Playa Brava is its most photographed spot.",pt:"O balneário mais famoso do país. Na Playa Brava fica La Mano (Os Dedos), a escultura mais fotografada."},
+ t:{es:"Playa Mansa para el agua tranquila, Brava para las olas.",en:"Playa Mansa for calm water, Brava for waves.",pt:"Playa Mansa para água calma, Brava para ondas."}},
+{n:"Casapueblo",r:"int",z:"Punta Ballena",lat:-34.9020,lng:-55.0480,
+ d:{es:"La casa-escultura blanca de Carlos Páez Vilaró, colgada sobre el mar. Museo, hotel y mirador.",en:"Carlos Páez Vilaró's white sculpture-house hanging over the sea. Museum, hotel and lookout.",pt:"A casa-escultura branca de Carlos Páez Vilaró, sobre o mar. Museu, hotel e mirante."},
+ t:{es:"La puesta de sol es el momento clave.",en:"Sunset is the moment to be there.",pt:"O pôr do sol é o momento certo."}},
+{n:"Piriápolis",r:"int",z:"Maldonado",lat:-34.8640,lng:-55.2740,
+ d:{es:"Balneario fundado por Francisco Piria, con el Argentino Hotel, la rambla y el Cerro San Antonio.",en:"A seaside town founded by Francisco Piria, with the Argentino Hotel, its promenade and Cerro San Antonio.",pt:"Balneário fundado por Francisco Piria, com o Argentino Hotel, a orla e o Cerro San Antonio."},
+ t:{es:"Cerca está el Cerro Pan de Azúcar.",en:"Cerro Pan de Azúcar is close by.",pt:"Perto fica o Cerro Pan de Azúcar."}},
+{n:"Cabo Polonio",r:"int",z:"Rocha",lat:-34.4030,lng:-53.7790,
+ d:{es:"Pueblo sin calles ni luz pública, entre dunas. Se llega en camiones 4x4 desde la entrada. Faro y lobos marinos.",en:"A village with no roads, among dunes. You get in on 4x4 trucks from the entrance. Lighthouse and sea lions.",pt:"Vilarejo sem ruas, entre dunas. Chega-se em caminhões 4x4 desde a entrada. Farol e lobos-marinhos."},
+ t:{es:"Llevá efectivo y linterna.",en:"Bring cash and a flashlight.",pt:"Leve dinheiro e lanterna."}},
+{n:"Minas y Parque Salus",r:"int",z:"Lavalleja",lat:-34.3750,lng:-55.2370,
+ d:{es:"Sierras, el Cerro Arequita y el parque donde nace el agua Salus.",en:"Hills, Cerro Arequita and the park where Salus water springs.",pt:"Serras, o Cerro Arequita e o parque onde nasce a água Salus."},
+ t:{es:"Ideal para un día de naturaleza.",en:"Great for a nature day trip.",pt:"Ideal para um dia na natureza."}},
+{n:"Bodegas de Canelones",r:"int",z:"Canelones",lat:-34.7300,lng:-56.2200,
+ d:{es:"La zona de vinos cerca de Montevideo. El tannat es la uva emblema de Uruguay.",en:"The wine area close to Montevideo. Tannat is Uruguay's signature grape.",pt:"A região de vinhos perto de Montevidéu. O tannat é a uva símbolo do Uruguai."},
+ t:{es:"Reservá la visita con degustación.",en:"Book a tour with tasting.",pt:"Reserve a visita com degustação."}}
+];
+const RT=[
+{n:s("Aeropuerto Internacional de Carrasco","Carrasco International Airport","Aeroporto Internacional de Carrasco"),z:"Canelones",lat:-34.8384,lng:-56.0308,tags:[],
+ d:s("Punto de partida. La terminal, de 2009, la diseñó el arquitecto uruguayo Rafael Viñoly; su techo curvo es inconfundible. Salimos por la Avenida de las Américas hacia la costa.","Starting point. The 2009 terminal was designed by Uruguayan architect Rafael Viñoly; you can't miss its curved roof. We head down Avenida de las Américas towards the coast.","Ponto de partida. O terminal, de 2009, foi projetado pelo arquiteto uruguaio Rafael Viñoly; seu teto curvo é inconfundível. Saímos pela Avenida de las Américas rumo à costa.")},
+{n:s("Parque Miramar"),z:"Ciudad de la Costa, Canelones",lat:-34.8840,lng:-56.0330,tags:[],
+ d:s("Barrio residencial de Canelones, el último antes de cruzar a Montevideo. Acá ya se empieza a ver el Río de la Plata.","A residential neighbourhood in Canelones, the last one before crossing into Montevideo. The Río de la Plata comes into view here.","Bairro residencial de Canelones, o último antes de entrar em Montevidéu. Aqui já se vê o Rio da Prata.")},
+{n:s("Puente sobre el Arroyo Carrasco","Bridge over the Arroyo Carrasco","Ponte sobre o Arroyo Carrasco"),z:"Límite Canelones · Montevideo",lat:-34.8860,lng:-56.0410,tags:["riv"],
+ d:s("El arroyo marca el límite entre Canelones y Montevideo. Al cruzar el puente empieza la Rambla, que acompaña al río hasta la Ciudad Vieja.","The stream marks the border between Canelones and Montevideo. Across the bridge the Rambla begins, following the river all the way to the Old Town.","O arroio marca o limite entre Canelones e Montevidéu. Depois da ponte começa a Rambla, que acompanha o rio até a Cidade Velha.")},
+{n:s("Playa Carrasco","Carrasco Beach","Praia de Carrasco"),z:"Carrasco",lat:-34.8905,lng:-56.0500,tags:["riv","beach"],
+ d:s("La Rambla Tomás Berreta corre junto a la playa de Carrasco, con casas señoriales del otro lado. Es uno de los barrios más elegantes de la ciudad.","Rambla Tomás Berreta runs along Carrasco beach, with stately houses on the other side. One of the city's most elegant neighbourhoods.","A Rambla Tomás Berreta passa junto à praia de Carrasco, com casarões do outro lado. Um dos bairros mais elegantes da cidade.")},
+{n:s("Hotel Sofitel (Hotel Carrasco)"),z:"Carrasco",lat:-34.8925,lng:-56.0560,tags:[],
+ d:s("El gran hotel blanco frente a la playa. Se inauguró en 1921 como Hotel Casino Carrasco, se alojaron Einstein y García Lorca, y reabrió restaurado en 2013.","The grand white hotel facing the beach. It opened in 1921 as the Hotel Casino Carrasco, hosted Einstein and García Lorca, and reopened restored in 2013.","O grande hotel branco de frente para a praia. Inaugurado em 1921 como Hotel Casino Carrasco, recebeu Einstein e García Lorca e reabriu restaurado em 2013.")},
+{n:s("Punta Gorda y Plaza Virgilio","Punta Gorda and Plaza Virgilio","Punta Gorda e Praça Virgilio"),z:"Punta Gorda",lat:-34.8945,lng:-56.0815,tags:["riv","beach"],
+ d:s("La Rambla sube a una punta alta sobre el río. Arriba está la Plaza Virgilio (Plaza de la Armada), un mirador natural con el monumento a los caídos de la Armada. Abajo, Playa de los Ingleses y Playa Verde.","The Rambla climbs onto a high point over the river. On top is Plaza Virgilio (Plaza de la Armada), a natural lookout with the monument to the Navy's fallen. Below are Playa de los Ingleses and Playa Verde.","A Rambla sobe uma ponta alta sobre o rio. Lá em cima fica a Praça Virgilio (Plaza de la Armada), um mirante natural com o monumento aos mortos da Marinha. Embaixo, Playa de los Ingleses e Playa Verde.")},
+{n:s("Playa Malvín e Isla de las Gaviotas","Malvín Beach and Isla de las Gaviotas","Praia Malvín e Isla de las Gaviotas"),z:"Malvín",lat:-34.8975,lng:-56.1050,tags:["riv","beach"],
+ d:s("Playa amplia y familiar. Frente a ella, en el río, se ve la pequeña Isla de las Gaviotas.","A wide family beach. Offshore you can see the small Isla de las Gaviotas.","Praia ampla e familiar. Em frente, no rio, aparece a pequena Isla de las Gaviotas.")},
+{n:s("Playa Honda y Playa Buceo","Playa Honda and Buceo Beach","Playa Honda e Praia do Buceo"),z:"Buceo",lat:-34.9030,lng:-56.1250,tags:["riv","beach"],
+ d:s("Dos playas seguidas antes del puerto deportivo. A la derecha empiezan a verse las torres del World Trade Center.","Two beaches in a row before the marina. To the right, the World Trade Center towers come into view.","Duas praias seguidas antes do porto esportivo. À direita surgem as torres do World Trade Center.")},
+{n:s("Puertito del Buceo","Buceo Harbour","Porto do Buceo"),z:"Buceo",lat:-34.9075,lng:-56.1330,tags:["riv"],
+ d:s("El puerto de los veleros y del Yacht Club Uruguayo. Acá los pescadores artesanales venden pescado fresco. A pocas cuadras está el Montevideo Shopping.","The sailboat harbour and home of the Yacht Club Uruguayo. Local fishermen sell fresh fish here. Montevideo Shopping is a few blocks away.","O porto dos veleiros e do Yacht Club Uruguayo. Aqui os pescadores artesanais vendem peixe fresco. O Montevideo Shopping fica a poucas quadras.")},
+{n:s("Playa Pocitos","Pocitos Beach","Praia de Pocitos"),z:"Pocitos",lat:-34.9140,lng:-56.1520,tags:["riv","beach"],
+ d:s("La playa más famosa de la ciudad, con edificios altos a lo largo de la Rambla y las letras de Montevideo para la foto.","The city's best-known beach, lined with tall buildings and the Montevideo letters for your photo.","A praia mais famosa da cidade, com prédios altos ao longo da Rambla e as letras de Montevidéu para a foto.")},
+{n:s("Punta Carretas y su faro","Punta Carretas and its lighthouse","Punta Carretas e seu farol"),z:"Punta Carretas",lat:-34.9300,lng:-56.1600,tags:["riv"],
+ d:s("La Rambla bordea el Club de Golf. En la punta está el Faro de Punta Carretas, un clásico para ver el atardecer.","The Rambla skirts the golf club. Out on the point stands the Punta Carretas lighthouse, a sunset classic.","A Rambla contorna o Clube de Golfe. Na ponta fica o Farol de Punta Carretas, clássico para ver o pôr do sol.")},
+{n:s("Canteras del Parque Rodó y Teatro de Verano","Parque Rodó quarries and Teatro de Verano","Pedreiras do Parque Rodó e Teatro de Verano"),z:"Punta Carretas · Parque Rodó",lat:-34.9185,lng:-56.1640,tags:[],
+ d:s("Sobre la Rambla, a la derecha, aparecen las Canteras del Parque Rodó, una antigua cantera convertida en parque. Ahí está el Teatro de Verano Ramón Collazo, el gran escenario al aire libre donde se hace el concurso oficial del Carnaval.","On the right, along the Rambla, are the Parque Rodó quarries, an old quarry turned into a park. Here stands the Teatro de Verano Ramón Collazo, the big open-air stage that hosts the official Carnival contest.","À direita, na Rambla, aparecem as Pedreiras do Parque Rodó, uma antiga pedreira transformada em parque. Ali fica o Teatro de Verano Ramón Collazo, o grande palco ao ar livre onde acontece o concurso oficial do Carnaval.")},
+{n:s("Playa Ramírez, Parque Hotel y Parque Rodó","Ramírez Beach, Parque Hotel and Parque Rodó","Praia Ramírez, Parque Hotel e Parque Rodó"),z:"Parque Rodó",lat:-34.9150,lng:-56.1690,tags:["riv","beach"],
+ d:s("Frente a Playa Ramírez está el antiguo Parque Hotel, de 1909, hoy sede del Mercosur. Al lado, el Parque Rodó con su lago y juegos.","Facing Ramírez beach is the former Parque Hotel, from 1909, now Mercosur's headquarters. Next to it, Parque Rodó with its lake and rides.","De frente para a Praia Ramírez fica o antigo Parque Hotel, de 1909, hoje sede do Mercosul. Ao lado, o Parque Rodó com lago e brinquedos.")},
+{n:s("Embajada de Estados Unidos","United States Embassy","Embaixada dos Estados Unidos"),z:"Palermo",lat:-34.9130,lng:-56.1760,tags:[],
+ d:s("A la derecha, frente a la Rambla, el edificio de la Embajada de Estados Unidos, en la calle Lauro Müller. Es un punto de referencia muy conocido de este tramo.","On the right, facing the Rambla, is the United States Embassy building on Lauro Müller street. A well-known landmark on this stretch.","À direita, de frente para a Rambla, fica o prédio da Embaixada dos Estados Unidos, na rua Lauro Müller. É um ponto de referência bem conhecido deste trecho.")},
+{n:s("Rambla Sur: Palermo y Barrio Sur","Rambla Sur: Palermo and Barrio Sur","Rambla Sur: Palermo e Barrio Sur"),z:"Palermo · Barrio Sur",lat:-34.9120,lng:-56.1850,tags:["riv"],
+ d:s("Tramo abierto frente al río. Palermo y Barrio Sur son la cuna del candombe: si es domingo, capaz que escuchás los tambores.","An open stretch right on the river. Palermo and Barrio Sur are the cradle of candombe: on a Sunday you might hear the drums.","Trecho aberto diante do rio. Palermo e Barrio Sur são o berço do candombe: num domingo, talvez você ouça os tambores.")},
+{n:s("Ciudad Vieja","Old Town (Ciudad Vieja)","Cidade Velha"),z:"Ciudad Vieja",lat:-34.9070,lng:-56.2050,tags:[],
+ d:s("Entramos al casco histórico. Todo se recorre a pie: Plaza Independencia, Teatro Solís y la peatonal Sarandí.","We enter the historic quarter. It's all walkable: Plaza Independencia, Teatro Solís and Sarandí pedestrian street.","Entramos no centro histórico. Tudo se percorre a pé: Praça Independência, Teatro Solís e o calçadão Sarandí.")},
+{n:s("Puerto de Montevideo","Port of Montevideo","Porto de Montevidéu"),z:"Ciudad Vieja",lat:-34.9035,lng:-56.2120,tags:["riv"],end:true,
+ d:s("Final del recorrido. Acá llegan los cruceros y los barcos de Buquebus desde Buenos Aires. Enfrente está el Mercado del Puerto, ideal para terminar con un asado.","End of the route. Cruise ships and the Buquebus ferries from Buenos Aires dock here. Right across is the Mercado del Puerto, perfect for an asado to finish.","Fim do trajeto. Aqui chegam os cruzeiros e os barcos da Buquebus vindos de Buenos Aires. Em frente fica o Mercado del Puerto, ideal para terminar com um asado.")}
+];
+const CU=[
+{h:s("Candombe","Candombe","Candombe"),d:s("La música y la danza afrouruguaya, nacida de los descendientes de los africanos esclavizados. Se toca con tres tambores: chico, repique y piano. Su cuna son los barrios Sur, Palermo y Cordón, en Montevideo. En 2009 la UNESCO lo declaró Patrimonio Cultural Inmaterial de la Humanidad.","Afro-Uruguayan music and dance, born among the descendants of enslaved Africans. It's played on three drums: chico, repique and piano. Its cradle is the Sur, Palermo and Cordón neighbourhoods of Montevideo. In 2009 UNESCO declared it Intangible Cultural Heritage of Humanity.","A música e a dança afro-uruguaia, nascida entre os descendentes dos africanos escravizados. É tocada com três tambores: chico, repique e piano. Seu berço são os bairros Sur, Palermo e Cordón, em Montevidéu. Em 2009 a UNESCO o declarou Patrimônio Cultural Imaterial da Humanidade."),t:s("Los domingos de tarde y muchos feriados salen las llamadas por Barrio Sur y Palermo. Antes, los tamborileros templan los tambores al fuego. El 3 de diciembre es el Día Nacional del Candombe.","On Sunday afternoons and many holidays the drum 'llamadas' march through Barrio Sur and Palermo. Beforehand, drummers tune their drums over a fire. December 3 is National Candombe Day.","Aos domingos à tarde e em muitos feriados as 'llamadas' percorrem Barrio Sur e Palermo. Antes, os tamborileiros afinam os tambores no fogo. 3 de dezembro é o Dia Nacional do Candombe.")},
+{h:s("Desfile de Llamadas","Desfile de Llamadas (drum parade)","Desfile de Llamadas"),d:s("Dos noches a principios de febrero en que las comparsas de candombe desfilan cerca de un kilómetro por las calles de Barrio Sur y Palermo. Es una de las fiestas más populares del país.","Two nights in early February when candombe comparsas parade about a kilometre through the streets of Barrio Sur and Palermo. One of the country's most popular celebrations.","Duas noites no início de fevereiro em que as comparsas de candombe desfilam cerca de um quilômetro pelas ruas de Barrio Sur e Palermo. Uma das festas mais populares do país."),t:s("Llegá temprano para conseguir lugar; hay tribunas y también se ve desde la vereda.","Arrive early for a good spot; there are stands, and you can also watch from the sidewalk.","Chegue cedo para pegar lugar; há arquibancadas e também dá para ver da calçada.")},
+{h:s("El Carnaval más largo del mundo","The world's longest Carnival","O Carnaval mais longo do mundo"),d:s("Uruguay festeja unos cuarenta días de Carnaval en pleno verano. Arranca a fines de enero con el Desfile Inaugural por la Avenida 18 de Julio, donde pasan todas las agrupaciones.","Uruguay celebrates about forty days of Carnival in midsummer. It kicks off in late January with the Opening Parade along Avenida 18 de Julio, featuring every group.","O Uruguai celebra cerca de quarenta dias de Carnaval em pleno verão. Começa no fim de janeiro com o Desfile Inaugural pela Avenida 18 de Julio, com todos os grupos."),t:s("Fines de enero a principios de marzo.","Late January to early March.","Do fim de janeiro ao início de março.")},
+{h:s("Concurso Oficial en el Teatro de Verano","Official Contest at the Teatro de Verano","Concurso Oficial no Teatro de Verano"),d:s("Cada noche de Carnaval compiten unos 40 conjuntos en el Teatro de Verano Ramón Collazo, en las Canteras del Parque Rodó. Hay una primera rueda, una segunda y una liguilla final para definir los ganadores de cada categoría.","Every Carnival night around 40 groups compete at the Teatro de Verano Ramón Collazo, in the Parque Rodó quarries. There's a first round, a second round and a final playoff to crown the winners of each category.","Toda noite de Carnaval cerca de 40 grupos competem no Teatro de Verano Ramón Collazo, nas Pedreiras do Parque Rodó. Há uma primeira rodada, uma segunda e uma fase final para definir os vencedores de cada categoria."),t:s("Las entradas se compran por noche; cada noche actúan cuatro o cinco conjuntos.","Tickets are sold per night; four or five groups perform each night.","Os ingressos são por noite; quatro ou cinco grupos se apresentam a cada noite.")},
+{h:s("Las cinco categorías","The five categories","As cinco categorias"),d:s("Murgas: coros con cuplés que critican con humor lo que pasó en el año; es la categoría más numerosa. Parodistas: parodian historias y personajes famosos. Humoristas: espectáculos de comedia. Revistas: música, baile y vestuarios llamativos. Sociedades de negros y lubolos: las comparsas de candombe, con sus tambores y personajes como la mama vieja, el gramillero y el escobero.","Murgas: choirs singing satirical songs about the year's events; the largest category. Parodistas: parodies of famous stories and characters. Humoristas: comedy shows. Revistas: music, dance and dazzling costumes. Sociedades de negros y lubolos: the candombe comparsas, with drums and characters like the mama vieja, the gramillero and the escobero.","Murgas: coros que criticam com humor o que aconteceu no ano; é a categoria mais numerosa. Parodistas: paródias de histórias e personagens famosos. Humoristas: espetáculos de comédia. Revistas: música, dança e figurinos chamativos. Sociedades de negros y lubolos: as comparsas de candombe, com tambores e personagens como a mama vieja, o gramillero e o escobero."),t:s("Si ves una sola cosa, que sea una murga: es lo más uruguayo del Carnaval.","If you see just one thing, make it a murga: it's the most Uruguayan part of Carnival.","Se for ver uma coisa só, que seja uma murga: é o mais uruguaio do Carnaval.")},
+{h:s("Los tablados","Tablados (neighbourhood stages)","Os tablados"),d:s("Escenarios armados en los barrios de Montevideo y del interior, donde los conjuntos actúan todas las noches de febrero y parte de marzo. Es la forma más popular y barata de vivir el Carnaval, cerca de la gente del barrio.","Stages set up in neighbourhoods across Montevideo and the countryside, where groups perform every night through February and part of March. The most popular and affordable way to enjoy Carnival, among the locals.","Palcos montados nos bairros de Montevidéu e do interior, onde os grupos se apresentam todas as noites de fevereiro e parte de março. É a forma mais popular e barata de viver o Carnaval, perto da gente do bairro."),t:s("Preguntá en tu hotel o al taxista cuál es el tablado más cercano esa noche.","Ask at your hotel, or your taxi driver, which tablado is closest that night.","Pergunte no hotel ou ao taxista qual é o tablado mais perto naquela noite.")},
+{h:s("Tango","Tango","Tango"),d:s("El tango también es rioplatense: en 2009 la UNESCO lo declaró patrimonio junto a la Argentina. La Cumparsita, el tango más famoso del mundo, lo compuso en Montevideo el uruguayo Gerardo Matos Rodríguez.","Tango is from the River Plate too: in 2009 UNESCO declared it heritage jointly with Argentina. La Cumparsita, the world's most famous tango, was composed in Montevideo by Uruguayan Gerardo Matos Rodríguez.","O tango também é do Rio da Prata: em 2009 a UNESCO o declarou patrimônio junto com a Argentina. La Cumparsita, o tango mais famoso do mundo, foi composto em Montevidéu pelo uruguaio Gerardo Matos Rodríguez."),t:s("En la Ciudad Vieja hay milongas y espectáculos de tango varias noches por semana.","The Old Town has milongas and tango shows several nights a week.","Na Cidade Velha há milongas e shows de tango várias noites por semana.")}
+];
+const F=[
+{n:{es:"Chivito",en:"Chivito",pt:"Chivito"},d:{es:"El plato nacional: lomito fino de vaca con jamón, muzzarella, huevo, lechuga y tomate. Se pide de tres formas:",en:"The national dish: thin beef steak with ham, mozzarella, egg, lettuce and tomato. It comes three ways:",pt:"O prato nacional: bife fino de carne bovina com presunto, muçarela, ovo, alface e tomate. Pede-se de três formas:"},
+ hist:{es:"El 31 de diciembre de 1944, en el bar El Mejillón de Punta del Este, una turista argentina pidió \"chivito\", la carne de cabrito que se come en Argentina. En Uruguay no se acostumbraba y no había. Antonio Carbonaro, el dueño, no quiso dejarla sin cenar: tostó pan con manteca y le puso una feta de jamón y un churrasquito de lomo jugoso. A la clienta le encantó. El sándwich se quedó con el nombre de chivito, aunque no tiene nada de cabrito, y con los años se le fueron sumando muzzarella, huevo, lechuga, tomate y panceta hasta llegar a todo Uruguay.",en:"On December 31, 1944, at El Mejillón bar in Punta del Este, an Argentine tourist asked for 'chivito', the goat meat eaten in Argentina. It wasn't eaten in Uruguay and there was none. The owner, Antonio Carbonaro, didn't want to send her away hungry: he toasted buttered bread and added a slice of ham and a juicy little beef steak. She loved it. The sandwich kept the name chivito, even though it has no goat in it, and over the years mozzarella, egg, lettuce, tomato and bacon were added until it spread across Uruguay.",pt:"Em 31 de dezembro de 1944, no bar El Mejillón de Punta del Este, uma turista argentina pediu 'chivito', a carne de cabrito comum na Argentina. No Uruguai não se costumava comer e não havia. O dono, Antonio Carbonaro, não quis deixá-la sem jantar: tostou pão com manteiga e colocou uma fatia de presunto e um bifinho de filé suculento. A cliente adorou. O sanduíche ficou com o nome de chivito, embora não tenha nada de cabrito, e com os anos ganhou muçarela, ovo, alface, tomate e bacon até se espalhar por todo o Uruguai."},
+ v:[[{es:"Al pan",en:"Al pan (in bread)",pt:"Al pan (no pão)"},{es:"El sándwich clásico, en pan tostado. Suele venir con papas fritas.",en:"The classic sandwich on toasted bread, usually with fries.",pt:"O sanduíche clássico no pão tostado, geralmente com batata frita."}],
+    [{es:"Al plato",en:"Al plato (on a plate)",pt:"Al plato (no prato)"},{es:"Los mismos ingredientes pero sin pan, servido en plato con papas fritas y ensalada rusa.",en:"The same ingredients without bread, served on a plate with fries and Russian salad.",pt:"Os mesmos ingredientes sem pão, servido no prato com batata frita e salada russa."}],
+    [{es:"Canadiense",en:"Canadiense (Canadian)",pt:"Canadense"},{es:"El más completo: le suma panceta y muchas veces morrones, cebolla y aceitunas. Se pide al pan o al plato.",en:"The fully loaded one: adds bacon and often peppers, onion and olives. Order it in bread or on a plate.",pt:"O mais completo: leva bacon e muitas vezes pimentão, cebola e azeitonas. Pede-se no pão ou no prato."}]],
+ w:{es:"Cualquier bar o parador",en:"Any bar or diner",pt:"Qualquer bar ou lanchonete"}},
+{n:{es:"Asado",en:"Asado",pt:"Asado"},d:{es:"Carne a la parrilla con leña: tira, vacío, entraña, chorizo y morcilla.",en:"Wood-fired grilled beef: short ribs, flank, skirt, sausage and blood sausage.",pt:"Carne na parrilla à lenha: costela, vazio, fraldinha, linguiça e morcela."},w:{es:"Mercado del Puerto y parrillas de barrio",en:"Mercado del Puerto and local grills",pt:"Mercado del Puerto e parrillas de bairro"}},
+{n:{es:"Choripán",en:"Choripán",pt:"Choripán"},d:{es:"Chorizo a la parrilla en pan. Lo más rápido y rico de la parrilla.",en:"Grilled sausage in bread. The quickest treat from the grill.",pt:"Linguiça grelhada no pão. O lanche mais rápido da parrilla."},w:{es:"Parrillas y puestos en la calle",en:"Grills and street stands",pt:"Parrillas e barracas de rua"}},
+{n:{es:"Panchos",en:"Panchos (hot dogs)",pt:"Panchos (cachorro-quente)"},d:{es:"El pancho uruguayo: salchicha en pan. En los carritos de la calle y en las pancherías de barrio cada uno le pone lo que quiere: mayonesa, ketchup, mostaza o salsa golf. En La Pasiva, en cambio, la gracia está en su mostaza especial, que es exclusiva de la casa.",en:"The Uruguayan hot dog: a sausage in a bun. At street carts and neighbourhood hot-dog shops you add what you like: mayo, ketchup, mustard or salsa golf. At La Pasiva, though, the star is its special house mustard, found only there.",pt:"O cachorro-quente uruguaio: salsicha no pão. Nos carrinhos de rua e nas pancherías de bairro cada um põe o que quiser: maionese, ketchup, mostarda ou molho rosé. Já na La Pasiva o segredo está na sua mostarda especial, exclusiva da casa."},w:{es:"Carritos callejeros, pancherías de barrio y La Pasiva, con su mostaza especial",en:"Street carts, local hot-dog shops and La Pasiva, with its special mustard",pt:"Carrinhos de rua, pancherías de bairro e La Pasiva, com sua mostarda especial"}},
+{n:{es:"Pescado fresco del puertito",en:"Fresh fish from the harbour",pt:"Peixe fresco do porto"},d:{es:"En el Puertito del Buceo los pescadores artesanales venden la pesca del día. Lo más común es corvina, pescadilla, lisa y bagre; en invierno, brótola, lenguado y anchoa. Muchos van también a almorzar pescado ahí mismo.",en:"At Buceo harbour, small-scale fishermen sell the day's catch. Most common are corvina (croaker), pescadilla, mullet and catfish; in winter, brótola, sole and bluefish. Many also go for a fish lunch right there.",pt:"No porto do Buceo os pescadores artesanais vendem a pesca do dia. O mais comum é corvina, pescadinha, tainha e bagre; no inverno, brótola, linguado e anchova. Muita gente também almoça peixe ali mesmo."},w:{es:"Puertito del Buceo (Montevideo)",en:"Buceo harbour (Montevideo)",pt:"Porto do Buceo (Montevidéu)"}},
+{n:{es:"Mejillones, camarones y paella",en:"Mussels, shrimp and paella",pt:"Mexilhões, camarões e paella"},d:{es:"En la costa de Maldonado los mejillones son estrella del verano: a la provenzal, a la marinera o en paella. En Piriápolis la paella es plato típico y cada diciembre se cocina una paella gigante para abrir la temporada. También son muy buscados los camarones de las lagunas del Este (Valizas, Laguna de Rocha, Laguna de Castillos): se pescan desde fines del verano hasta el otoño y los restaurantes de Punta del Este y José Ignacio los sirven a la plancha, con arroz o en la paella.",en:"On the Maldonado coast mussels are the summer star: with garlic and parsley, marinara or in paella. In Piriápolis paella is a signature dish, and every December a giant paella opens the summer season. Shrimp from the eastern lagoons (Valizas, Laguna de Rocha, Laguna de Castillos) are also prized: caught from late summer into autumn, Punta del Este and José Ignacio restaurants serve them grilled, with rice or in paella.",pt:"Na costa de Maldonado os mexilhões são a estrela do verão: à provençal, à marinera ou na paella. Em Piriápolis a paella é prato típico e todo dezembro uma paella gigante abre a temporada. Também são muito procurados os camarões das lagoas do Leste (Valizas, Laguna de Rocha, Laguna de Castillos): pescados do fim do verão até o outono, os restaurantes de Punta del Este e José Ignacio os servem na chapa, com arroz ou na paella."},w:{es:"Restaurantes de Piriápolis, pescaderías del puerto de Punta del Este y, para camarones, Valizas y la Laguna de Rocha",en:"Piriápolis restaurants, the Punta del Este harbour fish shops and, for shrimp, Valizas and Laguna de Rocha",pt:"Restaurantes de Piriápolis, peixarias do porto de Punta del Este e, para camarões, Valizas e a Laguna de Rocha"}},
+{n:{es:"Fainá",en:"Fainá",pt:"Fainá"},d:{es:"Masa fina de harina de garbanzo. Se come sola o arriba de la pizza: pizza a caballo.",en:"Thin chickpea-flour flatbread, eaten alone or on top of pizza ('a caballo').",pt:"Massa fina de grão-de-bico, comida sozinha ou sobre a pizza ('a caballo')."},w:{es:"Pizzerías",en:"Pizzerias",pt:"Pizzarias"}},
+{n:{es:"Medio y medio",en:"Medio y medio",pt:"Medio y medio"},d:{es:"Mitad vino blanco, mitad espumante. Bebida clásica del Mercado del Puerto.",en:"Half white wine, half sparkling wine. The Mercado del Puerto classic.",pt:"Metade vinho branco, metade espumante. Clássico do Mercado del Puerto."},w:{es:"Mercado del Puerto",en:"Mercado del Puerto",pt:"Mercado del Puerto"}},
+{n:{es:"Tannat",en:"Tannat wine",pt:"Vinho tannat"},d:{es:"Vino tinto intenso, la cepa emblema del país. Va perfecto con el asado.",en:"A bold red, the country's signature grape. Perfect with asado.",pt:"Tinto intenso, a uva símbolo do país. Perfeito com asado."},w:{es:"Bodegas de Canelones y restaurantes",en:"Canelones wineries and restaurants",pt:"Vinícolas de Canelones e restaurantes"}},
+{n:{es:"Tortas fritas",en:"Tortas fritas",pt:"Tortas fritas"},d:{es:"Masa frita, salada o con azúcar. Tradición de los días de lluvia, con mate.",en:"Fried dough, salted or sugared. A rainy-day tradition, with mate.",pt:"Massa frita, salgada ou com açúcar. Tradição dos dias de chuva, com mate."},w:{es:"Puestos callejeros y panaderías",en:"Street stands and bakeries",pt:"Barracas e padarias"}},
+{n:{es:"Dulce de leche y alfajores",en:"Dulce de leche and alfajores",pt:"Doce de leite e alfajores"},d:{es:"El dulce de leche está en todo: alfajores, panqueques, helados.",en:"Dulce de leche is in everything: alfajores, crêpes, ice cream.",pt:"O doce de leite está em tudo: alfajores, panquecas, sorvetes."},w:{es:"Panaderías, kioscos y heladerías",en:"Bakeries, kiosks and ice-cream shops",pt:"Padarias, quiosques e sorveterias"}},
+{n:{es:"Chajá",en:"Chajá",pt:"Chajá"},d:{es:"Postre de bizcochuelo, merengue, crema y durazno, nacido en Paysandú.",en:"A dessert of sponge cake, meringue, cream and peach, born in Paysandú.",pt:"Sobremesa de pão de ló, merengue, creme e pêssego, criada em Paysandú."},w:{es:"Confiterías",en:"Pastry shops",pt:"Confeitarias"}},
+{n:{es:"Mate",en:"Mate",pt:"Mate (chimarrão)"},d:{es:"No se vende en bares: es de todos los días. Vas a ver gente con termo bajo el brazo por todos lados.",en:"Not something bars sell: it's an everyday ritual. You'll see people with a thermos under their arm everywhere.",pt:"Não se vende em bares: é ritual diário. Você verá gente com garrafa térmica debaixo do braço em todo lugar."},w:{es:"Comprá yerba y un mate en cualquier súper",en:"Buy yerba and a gourd at any supermarket",pt:"Compre erva e cuia em qualquer mercado"}}
+];
+const I=[
+{h:{es:"Moneda",en:"Currency",pt:"Moeda"},d:{es:"Peso uruguayo ($U). En zonas turísticas muchos aceptan dólares; las tarjetas se usan en casi todos lados.",en:"Uruguayan peso ($U). Many tourist places take US dollars; cards work almost everywhere.",pt:"Peso uruguaio ($U). Em áreas turísticas muitos aceitam dólar; cartões funcionam em quase todo lugar."}},
+{h:{es:"Emergencias",en:"Emergencies",pt:"Emergências"},d:{es:"Llamá al 911 para policía, ambulancia o bomberos.",en:"Call 911 for police, ambulance or fire.",pt:"Ligue 911 para polícia, ambulância ou bombeiros."}},
+{h:{es:"Taxi desde el aeropuerto",en:"Taxi from the airport",pt:"Táxi do aeroporto"},d:{es:"En el tótem del aeropuerto ves la tarifa según tu destino antes de subir.",en:"The airport kiosk shows the fare to your destination before you get in.",pt:"No totem do aeroporto você vê a tarifa até seu destino antes de embarcar."}},
+{h:{es:"Ómnibus",en:"City buses",pt:"Ônibus"},d:{es:"Se paga a bordo o con tarjeta STM. Las líneas cubren toda la ciudad.",en:"Pay on board or with an STM card. Routes cover the whole city.",pt:"Pague a bordo ou com cartão STM. As linhas cobrem toda a cidade."}},
+{h:{es:"Propina",en:"Tipping",pt:"Gorjeta"},d:{es:"En restaurantes se acostumbra dejar alrededor del 10%.",en:"Around 10% is customary in restaurants.",pt:"Em restaurantes é costume deixar cerca de 10%."}},
+{h:{es:"Enchufes y agua",en:"Plugs and water",pt:"Tomadas e água"},d:{es:"220 V. El agua de la canilla es potable.",en:"220 V. Tap water is safe to drink.",pt:"220 V. A água da torneira é potável."}},
+{h:{es:"Horarios",en:"Meal times",pt:"Horários"},d:{es:"Se cena tarde: muchos restaurantes se llenan después de las 21 h.",en:"Dinner is late: many restaurants fill up after 9 pm.",pt:"Janta-se tarde: muitos restaurantes enchem depois das 21 h."}}
+];
+
+let L="es",tab="places",filt="all",from=0,speaking=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const fmtT=m=>m<60?Math.round(m)+" "+T[L].min:Math.floor(m/60)+" "+T[L].h+" "+String(Math.round(m%60)).padStart(2,"0");
+function trip(d){
+  if(d<1.8)return "≈ "+fmtT(d*1.25/4.5*60)+" "+T[L].walk;
+  const road=d*1.3,sp=d<15?28:75;return "≈ "+fmtT(road/sp*60)+" "+T[L].car;
+}
+function fmtKm(d){return d<10?d.toFixed(1).replace(".",L==="en"?".":",")+" km":Math.round(d)+" km"}
+
+function renderFrom(){
+  $("#fromTx").textContent=(from<0?T[L].gpsOn:FROM[from].n[L]);$("#sheetT").textContent=T[L].pick;
+  $("#sheetList").innerHTML=(("geolocation" in navigator)?`<button type="button" class="opt gps" id="gpsBtn" aria-checked="${from<0}"><span>📍 ${T[L].gps}</span><i></i></button><p class="note gpsMsg" id="gpsMsg" role="status"></p>`:"")+Object.keys(G).map(g=>`<div class="grp">${esc(G[g][L])}</div>`+FROM.map((f,i)=>f.g!==g?"":`<button type="button" class="opt" role="radio" data-i="${i}" aria-checked="${i===from}"><span>${esc(f.n[L])}</span><i></i></button>`).join("")).join("");
+  $("#mz").innerHTML=FROM.map((f,i)=>`<option value="${i}">${esc(f.n[L])}</option>`).join("");
+  $("#mt").innerHTML=Object.keys(TY).map(k=>`<option value="${k}">${esc(TY[k][L])}</option>`).join("");
+  $("#rt").innerHTML=`<option value="all">${T[L].alltypes}</option>`+Object.keys(TY).map(k=>`<option value="${k}"${k===rtype?" selected":""}>${esc(TY[k][L])}</option>`).join("");
+}
+let mine=[],rtype="all",gpsPos=null;
+const origin=()=>from<0&&gpsPos?gpsPos:FROM[Math.max(0,from)];
+try{mine=JSON.parse(localStorage.getItem("gc-mine")||"[]");if(!Array.isArray(mine))mine=[]}catch(e){mine=[]}
+const saveMine=()=>{try{localStorage.setItem("gc-mine",JSON.stringify(mine))}catch(e){}};
+function renderRest(){
+  const o=origin(),q=$("#rq").value.trim().toLowerCase();
+  const all=[...mine.map((m,i)=>({...m,mine:i})),...R]
+    .map(r=>({...r,dist:r.locs?Math.min(...r.locs.map(([lat,lng])=>km(o,{lat,lng}))):km(o,r)}))
+    .filter(r=>rtype==="all"||r.ty===rtype)
+    .filter(r=>!q||(r.n+" "+r.z).toLowerCase().includes(q))
+    .sort((a,b)=>a.dist-b.dist);
+  $("#rests").innerHTML=all.length?all.map(r=>{
+    const desc=typeof r.d==="string"?r.d:r.d[L];
+    const qs=encodeURIComponent(r.n+" "+r.z+" Uruguay");
+    return `<article class="card${r.mine!==undefined?" own":""}">
+    <h3>${esc(r.n)}</h3>
+    <div class="meta"><span class="km">${fmtKm(r.dist)}</span><span>${esc((TY[r.ty]||TY.otr)[L])}</span><span class="pr">${"$".repeat(r.p||2)}</span><span>· ${esc(r.z)}</span></div>
+    ${desc?`<p>${esc(desc)}</p>`:""}
+    ${r.mine!==undefined?`<p class="tip">${T[L].byyou}</p>`:""}
+    <div class="acts"><a class="btn go" href="https://www.google.com/maps/search/?api=1&query=${qs}" target="_blank" rel="noopener">${T[L].go}</a>
+    ${r.mine!==undefined?`<button class="btn say del" data-m="${r.mine}">${T[L].del}</button>`:""}</div></article>`}).join("")
+    :`<p class="empty">${T[L].empty}</p>`;
+}
+function renderPlaces(){
+  const q=$("#q").value.trim().toLowerCase(),o=origin();
+  let list=P.map(p=>({...p,dist:km(o,p)}))
+    .filter(p=>filt==="all"||filt==="near"||p.r===filt)
+    .filter(p=>!q||(p.n+" "+p.z+" "+p.d[L]).toLowerCase().includes(q));
+  if(filt==="near")list.sort((a,b)=>a.dist-b.dist);
+  $("#places").innerHTML=list.length?list.map(p=>`<article class="card">
+    <h3>${esc(p.n)}</h3>
+    <div class="meta"><span class="km">${fmtKm(p.dist)}</span><span>${trip(p.dist)}</span><span>· ${esc(p.z)}</span></div>
+    <p>${esc(p.d[L])}</p><p class="tip">${esc(p.t[L])}</p>
+    <div class="acts"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">${T[L].go}</a>
+    <button class="btn say" data-i="${P.indexOf(P.find(x=>x.n===p.n))}" aria-pressed="${speaking===p.n}">${speaking===p.n?T[L].stop:T[L].say}</button></div></article>`).join("")
+    :`<p class="empty">${T[L].empty}</p>`;
+}
+const RIV={t:s("El Río de la Plata","The Río de la Plata","O Rio da Prata"),
+ i:s("Lo que ves a la izquierda durante todo el viaje no es el mar: es el Río de la Plata.","What you see on your left the whole way isn't the sea: it's the Río de la Plata.","O que você vê à esquerda durante toda a viagem não é o mar: é o Rio da Prata."),
+ f:[
+  [s("Qué es","What it is","O que é"),s("Un estuario: el lugar donde dos grandes ríos se juntan y se mezclan con el océano.","An estuary: where two great rivers meet and mix with the ocean.","Um estuário: o lugar onde dois grandes rios se juntam e se misturam com o oceano.")],
+  [s("Dónde empieza","Where it starts","Onde começa"),s("En Punta Gorda, departamento de Colonia, donde se unen el río Paraná y el río Uruguay.","At Punta Gorda, in Colonia department, where the Paraná and Uruguay rivers meet.","Em Punta Gorda, no departamento de Colonia, onde se unem os rios Paraná e Uruguai.")],
+  [s("Dónde termina","Where it ends","Onde termina"),s("En la línea imaginaria entre Punta del Este (Uruguay) y el Cabo San Antonio (Argentina). Ahí desemboca en el océano Atlántico.","At the imaginary line between Punta del Este (Uruguay) and Cabo San Antonio (Argentina), where it flows into the Atlantic Ocean.","Na linha imaginária entre Punta del Este (Uruguai) e o Cabo San Antonio (Argentina). Ali deságua no oceano Atlântico.")],
+  [s("Largo","Length","Comprimento"),s("Unos 280 a 290 km.","About 280 to 290 km.","Cerca de 280 a 290 km.")],
+  [s("Ancho","Width","Largura"),s("Unos 220 km en la desembocadura: se lo considera el río más ancho del mundo.","About 220 km at its mouth: it's considered the widest river in the world.","Cerca de 220 km na foz: é considerado o rio mais largo do mundo.")],
+  [s("Profundidad","Depth","Profundidade"),s("Muy bajo: en promedio unos 5 metros. Su superficie es de unos 35.000 km².","Very shallow: about 5 metres on average. It covers some 35,000 km².","Muito raso: em média uns 5 metros. Sua superfície é de cerca de 35.000 km².")],
+  [s("Agua dulce y salada","Fresh and salt water","Água doce e salgada"),s("Cerca de Colonia el agua es dulce; frente a Montevideo ya se mezcla con agua de mar, y hacia Punta del Este es cada vez más salada.","Near Colonia the water is fresh; off Montevideo it mixes with seawater, and towards Punta del Este it gets saltier and saltier.","Perto de Colonia a água é doce; em frente a Montevidéu já se mistura com água do mar, e rumo a Punta del Este fica cada vez mais salgada.")],
+  [s("Frontera","Border","Fronteira"),s("Separa Uruguay de Argentina: del otro lado está Buenos Aires.","It separates Uruguay from Argentina: Buenos Aires lies on the other side.","Separa o Uruguai da Argentina: do outro lado fica Buenos Aires.")]
+ ]};
+function renderRiver(){
+  $("#river").innerHTML=`<h3>${esc(RIV.t[L])}</h3><p>${esc(RIV.i[L])}</p><dl>${RIV.f.map(([k,v])=>`<div><dt>${esc(k[L])}</dt><dd>${esc(v[L])}</dd></div>`).join("")}</dl>`;
+}
+function renderRoute(){
+  renderRiver();
+  let acc=0;const ks=RT.map((p,i)=>{if(i)acc+=km(RT[i-1],p)*1.2;return acc});
+  $("#rtT").textContent=T[L].rtT;$("#rtS").textContent=T[L].rtS+" "+T[L].total.replace("{k}",Math.round(ks[ks.length-1]));$("#rtTip").textContent=T[L].rtTip;
+  $("#route").innerHTML=RT.map((p,i)=>`<li class="stop${p.end?" end":""}">
+    <div class="k">${i?Math.round(ks[i])+" km":"0 km"}</div>
+    <div class="rail"><i></i></div>
+    <div class="sbody"><h3>${esc(p.n[L])}</h3>
+      <div class="tags"><span class="tag">${esc(p.z)}</span>${p.tags.map(t=>`<span class="tag${t==="riv"?" riv":""}">${T[L][t]}</span>`).join("")}</div>
+      <p>${esc(p.d[L])}</p>
+      <button class="btn say" data-r="${i}" aria-pressed="${speaking==="r"+i}">${speaking==="r"+i?T[L].stop:T[L].say}</button></div></li>`).join("");
+}
+function sayRoute(i){
+  const id="r"+i,p=RT[i];
+  try{speechSynthesis.cancel();
+    if(speaking===id){speaking=null;renderRoute();return}
+    const u=new SpeechSynthesisUtterance(p.n[L]+". "+p.d[L]);
+    const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang={es:"es-UY",en:"en-US",pt:"pt-BR"}[L];
+    u.rate=.98;u.onend=()=>{speaking=null;renderRoute();renderPlaces()};
+    speaking=id;renderRoute();renderPlaces();speechSynthesis.speak(u);
+  }catch(e){speaking=null;renderRoute()}
+}
+function renderCult(){
+  $("#cuT").textContent=T[L].cuT;$("#cuS").textContent=T[L].cuS;
+  $("#cult").innerHTML=CU.map(c=>`<article class="card"><h3>${esc(c.h[L])}</h3><p>${esc(c.d[L])}</p><p class="tip">${esc(c.t[L])}</p></article>`).join("");
+}
+function renderFood(){$("#food").innerHTML=F.map(f=>`<article class="card"><h3>${esc(f.n[L])}</h3><p>${esc(f.d[L])}</p>${f.v?`<ul class="vars">${f.v.map(([a,b])=>`<li><b>${esc(a[L])}</b><span>${esc(b[L])}</span></li>`).join("")}</ul>`:""}${f.hist?`<details class="hist"><summary>${T[L].hist}</summary><p>${esc(f.hist[L])}</p></details>`:""}<p class="tip"><b>${T[L].where}:</b> ${esc(f.w[L])}</p></article>`).join("")}
+const FX={date:"27/11/2026",rows:[{c:"USD",n:s("Dólar","US dollar","Dólar"),b:39.4,v:41.9},{c:"EUR",n:s("Euro","Euro","Euro"),b:43.0,v:47.2},{c:"BRL",n:s("Real","Brazilian real","Real"),b:7.0,v:8.4}]};
+let fxA=100,fxC=0;
+function fxCard(){
+  const t=T[L],nf=n=>n.toLocaleString(L==="en"?"en-US":L==="pt"?"pt-BR":"es-UY",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const r=FX.rows[fxC],res=Math.round(fxA*r.b);
+  return `<article class="card fx"><h3>${t.fxT}</h3>
+  <table><thead><tr><th></th><th>${t.fxB}</th><th>${t.fxV}</th></tr></thead><tbody>${FX.rows.map(x=>`<tr><td><b>${esc(x.n[L])}</b></td><td>$ ${nf(x.b)}</td><td>$ ${nf(x.v)}</td></tr>`).join("")}</tbody></table>
+  <p class="tip">${t.fxTip.replace("{d}",FX.date)}</p>
+  <div class="fxc"><label><span>${t.fxQ}</span><input id="fxA" type="number" inputmode="decimal" min="0" value="${fxA}"></label>
+  <label><span>${t.fxM}</span><select id="fxC">${FX.rows.map((x,i)=>`<option value="${i}"${i===fxC?" selected":""}>${esc(x.n[L])}</option>`).join("")}</select></label></div>
+  <p class="fxr">≈ $U ${res.toLocaleString(L==="en"?"en-US":"es-UY")}</p>
+  <p class="note">${t.fxSrc}</p>
+  <div class="acts"><a class="btn go" href="https://www.brou.com.uy/" target="_blank" rel="noopener">${t.fxLink}</a></div></article>`;
+}
+function renderInfo(){$("#info").innerHTML=fxCard()+I.map(x=>`<article class="card"><h3>${esc(x.h[L])}</h3><p>${esc(x.d[L])}</p></article>`).join("")}
+function renderText(){
+  const t=T[L];document.documentElement.lang=L;
+  $("#sub").textContent=t.sub;$("#fromL").textContent=t.fromL;$("#fromN").textContent=t.fromN;$("#foot").textContent=t.foot;$("#priv").textContent=t.priv;
+  $("#t-places").textContent=t.places;$("#t-food").textContent=t.food;$("#t-info").textContent=t.info;
+  $("#q").placeholder=t.q;document.querySelectorAll(".chip").forEach(c=>c.textContent=t[c.dataset.f]);
+  $("#t-rest").textContent=t.rest;$("#t-route").textContent=t.route;$("#t-cult").textContent=t.cult;$("#rq").placeholder=t.rq;$("#rnote").textContent=t.rnote;$("#addT").textContent=t.addT;
+  ["mn","mz","mt","mp","md"].forEach(k=>$("#l-"+k).textContent=t[k]);$("#addB").textContent=t.add;$("#copyB").textContent=t.copy;
+}
+function all(){renderText();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
+
+function pickVoice(){
+  const v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  const pref={es:["es-UY","es-AR","es-419","es-US","es-MX","es"],en:["en-US","en-GB","en"],pt:["pt-BR","pt"]}[L];
+  for(const p of pref){const m=v.find(x=>x.lang.replace("_","-").startsWith(p));if(m)return m}return null;
+}
+function say(i){
+  const p=P[i];
+  try{
+    speechSynthesis.cancel();
+    if(speaking===p.n){speaking=null;renderPlaces();return}
+    const u=new SpeechSynthesisUtterance(p.n+". "+p.d[L]+" "+p.t[L]);
+    const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang={es:"es-UY",en:"en-US",pt:"pt-BR"}[L];
+    u.rate=.98;u.onend=()=>{speaking=null;renderPlaces();renderRoute()};
+    speaking=p.n;renderPlaces();renderRoute();speechSynthesis.speak(u);
+  }catch(e){speaking=null;renderPlaces()}
+}
+
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{
+  L=b.dataset.l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  try{speechSynthesis.cancel()}catch(e){}speaking=null;try{localStorage.setItem("gc-lang",L)}catch(e){}all();
+}));
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener("click",()=>{
+  tab=b.id.slice(2);document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["places","route","rest","food","cult","info"].forEach(v=>$("#v-"+v).hidden=v!==tab);
+}));
+$("#rq").addEventListener("input",renderRest);
+$("#info").addEventListener("input",e=>{if(e.target.id==="fxA"){fxA=Math.max(0,+e.target.value||0);const r=FX.rows[fxC];document.querySelector(".fxr").textContent="≈ $U "+Math.round(fxA*r.b).toLocaleString(L==="en"?"en-US":"es-UY")}});
+$("#info").addEventListener("change",e=>{if(e.target.id==="fxC"){fxC=+e.target.value;renderInfo()}});
+$("#route").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b)sayRoute(+b.dataset.r)});
+$("#rt").addEventListener("change",e=>{rtype=e.target.value;renderRest()});
+$("#rests").addEventListener("click",e=>{const b=e.target.closest(".del");if(b){mine.splice(+b.dataset.m,1);saveMine();renderRest()}});
+$("#addf").addEventListener("submit",e=>{
+  e.preventDefault();const n=$("#mn").value.trim();if(!n)return;
+  const f=FROM[+$("#mz").value];
+  mine.unshift({n,z:f.n.es,ty:$("#mt").value,p:+$("#mp").value,lat:f.lat,lng:f.lng,d:$("#md").value.trim()});
+  saveMine();$("#mn").value="";$("#md").value="";renderRest();$("#rests").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("#copyB").addEventListener("click",()=>{
+  const txt=mine.length?mine.map(m=>`- ${m.n} | ${m.z} | ${TY[m.ty].es} | ${"$".repeat(m.p)}${m.d?" | "+m.d:""}`).join("\n"):"(sin restaurantes agregados)";
+  const fail=()=>{$("#copyMsg").textContent=T[L].nocopy;const ta=$("#copyTx");ta.hidden=false;ta.value=txt;ta.select()};
+  try{navigator.clipboard.writeText(txt).then(()=>{$("#copyMsg").textContent=T[L].copied;$("#copyTx").hidden=true},fail)}catch(err){fail()}
+});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  filt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderPlaces();
+}));
+const sheet=$("#sheet");let lastFocus=null;
+const openSheet=()=>{lastFocus=document.activeElement;sheet.hidden=false;const c=sheet.querySelector('[aria-checked=true]');if(c){c.scrollIntoView({block:"center"});c.focus()}};
+const closeSheet=()=>{sheet.hidden=true;if(lastFocus)lastFocus.focus()};
+$("#fromBtn").addEventListener("click",openSheet);
+$("#sheetX").addEventListener("click",closeSheet);
+sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
+$("#sheetList").addEventListener("click",e=>{
+  if(e.target.closest("#gpsBtn")){
+    $("#gpsMsg").textContent=T[L].gpsWait;
+    navigator.geolocation.getCurrentPosition(p=>{gpsPos={lat:p.coords.latitude,lng:p.coords.longitude};from=-1;renderFrom();renderPlaces();renderRest();closeSheet()},
+      ()=>{const m=$("#gpsMsg");if(m)m.textContent=T[L].gpsErr},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    return;
+  }
+  const o=e.target.closest(".opt");if(!o)return;from=+o.dataset.i;try{localStorage.setItem("gc-from",from)}catch(err){}renderFrom();renderPlaces();renderRest();closeSheet()});
+$("#q").addEventListener("input",renderPlaces);
+$("#places").addEventListener("click",e=>{const b=e.target.closest(".say");if(b)say(+b.dataset.i)});
+
+// ===== Contador de visitas anónimo (Supabase, igual que Fanáticos de la Playa) =====
+const SUPABASE_URL="https://sgilsmuazyphvclxdeoi.supabase.co";
+const SUPABASE_KEY="sb_publishable_W69j7lDdPAaizqlz0RSctg_bjth2Jzk"; // clave pública
+function visitanteId(){let id=null;try{id=localStorage.getItem("gc_visitante")}catch(e){}
+  if(!id){id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12);try{localStorage.setItem("gc_visitante",id)}catch(e){}}return id}
+function contarVisita(){
+  if(location.protocol!=="https:"||!navigator.onLine)return;
+  try{if(sessionStorage.getItem("gc_visita"))return;sessionStorage.setItem("gc_visita","1")}catch(e){}
+  const qs=new URLSearchParams(location.search),origen=qs.has("qr")?"qr":"web";
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const h={apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"};if(!SUPABASE_KEY.startsWith("sb_"))h.Authorization="Bearer "+SUPABASE_KEY;
+  fetch(`${SUPABASE_URL}/rest/v1/guia_visitas`,{method:"POST",headers:h,body:JSON.stringify({visitante:visitanteId(),instalada:standalone,idioma:L,origen})}).catch(()=>{});
+}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{const l=localStorage.getItem("gc-lang");if(T[l]){L=l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L))}
+  const f=+localStorage.getItem("gc-from");if(FROM[f])from=f}catch(e){}
+all();
+contarVisita();
+}
+</script>
+</body>
+</html>
