@@ -3,8 +3,8 @@
 Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito.
 Guía gratis para turistas, en español, inglés y portugués.
 
-**Abrir la guía:** https://redelectronica.github.io/guia-celeste/
-**Link para el QR del taxi:** https://redelectronica.github.io/guia-celeste/?qr=1
+**Abrir la guía:** https://redelectronica.github.io/Guia-celeste/
+**Link para el QR del taxi:** https://redelectronica.github.io/Guia-celeste/?qr=1
 
 ## Qué tiene
 - Lugares de Montevideo, el interior y shoppings, con distancia desde donde estás (GPS o lista de barrios).
