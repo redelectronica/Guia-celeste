@@ -684,10 +684,25 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   L=b.dataset.l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   try{speechSynthesis.cancel()}catch(e){}speaking=null;try{localStorage.setItem("gc-lang",L)}catch(e){}all();
 }));
+// ===== Pestañas con historial: el botón "atrás" del celular vuelve a Lugares en vez de cerrar la app =====
+const TABS=["places","route","rest","food","cult","info"];
+function showTab(t){
+  if(!TABS.includes(t))t="places";tab=t;
+  document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute("aria-selected",x.id==="t-"+t));
+  TABS.forEach(v=>$("#v-"+v).hidden=v!==t);
+}
+const baseUrl=()=>location.pathname+location.search;
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener("click",()=>{
-  tab=b.id.slice(2);document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute("aria-selected",x===b));
-  ["places","route","rest","food","cult","info"].forEach(v=>$("#v-"+v).hidden=v!==tab);
+  const t=b.id.slice(2);if(t===tab)return;
+  if(t==="places"){history.back();return}
+  if(tab==="places")history.pushState({tab:t},"",baseUrl()+"#"+t);
+  else history.replaceState({tab:t},"",baseUrl()+"#"+t);
+  showTab(t);window.scrollTo({top:0});
 }));
+window.addEventListener("popstate",e=>{
+  if(!sheet.hidden){sheet.hidden=true;if(lastFocus)lastFocus.focus();return}
+  showTab((e.state&&e.state.tab)||location.hash.slice(1)||"places");
+});
 $("#rq").addEventListener("input",renderRest);
 $("#info").addEventListener("input",e=>{if(e.target.id==="fxA"){fxA=Math.max(0,+e.target.value||0);const r=FX.rows[fxC];document.querySelector(".fxr").textContent="≈ $U "+Math.round(fxA*r.b).toLocaleString(L==="en"?"en-US":"es-UY")}});
 $("#info").addEventListener("change",e=>{if(e.target.id==="fxC"){fxC=+e.target.value;renderInfo()}});
@@ -709,8 +724,8 @@ document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
   filt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderPlaces();
 }));
 const sheet=$("#sheet");let lastFocus=null;
-const openSheet=()=>{lastFocus=document.activeElement;sheet.hidden=false;const c=sheet.querySelector('[aria-checked=true]');if(c){c.scrollIntoView({block:"center"});c.focus()}};
-const closeSheet=()=>{sheet.hidden=true;if(lastFocus)lastFocus.focus()};
+const openSheet=()=>{lastFocus=document.activeElement;history.pushState({tab,sheet:1},"",location.href);sheet.hidden=false;const c=sheet.querySelector('[aria-checked=true]');if(c){c.scrollIntoView({block:"center"});c.focus()}};
+const closeSheet=()=>{if(sheet.hidden)return;if(history.state&&history.state.sheet)history.back();else{sheet.hidden=true;if(lastFocus)lastFocus.focus()}};
 $("#fromBtn").addEventListener("click",openSheet);
 $("#sheetX").addEventListener("click",closeSheet);
 sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet()});
@@ -747,6 +762,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 try{const l=localStorage.getItem("gc-lang");if(T[l]){L=l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L))}
   const f=+localStorage.getItem("gc-from");if(FROM[f])from=f}catch(e){}
 all();
+{const t=location.hash.slice(1);history.replaceState({tab:"places"},"",baseUrl());if(TABS.includes(t)&&t!=="places"){history.pushState({tab:t},"",baseUrl()+"#"+t);showTab(t)}}
 contarVisita();
 }
 </script>
