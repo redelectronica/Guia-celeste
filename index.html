@@ -127,6 +127,7 @@ textarea{width:100%;min-height:110px;font:14px Archivo,sans-serif;border:1px sol
 .coffee h2{margin:0 0 6px;font-size:22px;color:light-dark(#1d5d96,#8fc6ef)}
 :root[data-theme=light] .coffee h2{color:#1d5d96}:root[data-theme=dark] .coffee h2{color:#8fc6ef}
 .coffee p{margin:0 auto 12px;max-width:52ch}
+.donb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}
 footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:15px;padding:10px 2px}}
 .rhead h2{font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
@@ -280,10 +281,10 @@ footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13p
     <div class="grid" id="cult"></div>
   </section>
   <section id="v-info" hidden><div class="info" id="info"></div></section>
-  <section class="coffee" id="coffee" aria-labelledby="cofT">
+  <section class="coffee" id="coffee" aria-labelledby="cofT" hidden>
     <h2 id="cofT">Invitame un café</h2>
     <p id="cofD"></p>
-    <a class="btn go" id="cofB" href="https://mpago.la/26acbGc" target="_blank" rel="noopener">☕ Invitame un café</a>
+    <div class="donb" id="donB"></div>
   </section>
 </main>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
@@ -311,9 +312,9 @@ Object.assign(T.es,{fxT:"Cotización del dólar, euro y real",fxB:"Compra",fxV:"
 Object.assign(T.en,{fxT:"Dollar, euro and real exchange rates",fxB:"Buy",fxV:"Sell",fxTip:"Reference rates in Uruguayan pesos as of {d}. They change daily. When you change your money into pesos, you get the 'buy' rate.",fxQ:"I have",fxM:"Currency",fxSrc:"Calculated with the reference buy rate. The actual amount depends on the bank or exchange house.",fxLink:"Today's rates (BROU bank)"});
 Object.assign(T.pt,{fxT:"Cotação do dólar, euro e real",fxB:"Compra",fxV:"Venda",fxTip:"Valores de referência em pesos uruguaios em {d}. Mudam todos os dias. Quando você troca sua moeda por pesos, recebe o valor de compra.",fxQ:"Tenho",fxM:"Moeda",fxSrc:"Calculado com o valor de compra de referência. O valor real depende do banco ou casa de câmbio.",fxLink:"Cotação de hoje (BROU)"});
 T.es.hist="La historia del chivito";T.en.hist="The story of the chivito";T.pt.hist="A história do chivito";
-Object.assign(T.es,{cofT:"Invitame un café",cofD:"La Guía Celeste es gratis y sin publicidad. Si te sirvió, podés invitarme un café ($300) para ayudar a mantenerla y sumar más lugares.",cofB:"☕ Invitame un café"});
-Object.assign(T.en,{cofT:"Buy me a coffee",cofD:"Guía Celeste is free and ad-free. If it helped you, you can buy me a coffee ($U 300, about US$7) to help keep it going and add more places.",cofB:"☕ Buy me a coffee"});
-Object.assign(T.pt,{cofT:"Me pague um café",cofD:"A Guía Celeste é grátis e sem publicidade. Se ela te ajudou, você pode me pagar um café ($U 300, cerca de US$7) para ajudar a mantê-la e incluir mais lugares.",cofB:"☕ Me pague um café"});
+Object.assign(T.es,{cofT:"Colaborá con la guía",cofD:"La Guía Celeste es gratis y sin publicidad. Si te sirvió, podés hacer una colaboración para mantenerla y sumar más lugares."});
+Object.assign(T.en,{cofT:"Support the guide",cofD:"Guía Celeste is free and ad-free. If it helped you, you can make a contribution to keep it going and add more places. Amounts in Uruguayan pesos ($U 300 ≈ US$7)."});
+Object.assign(T.pt,{cofT:"Apoie o guia",cofD:"A Guía Celeste é grátis e sem publicidade. Se ela te ajudou, você pode fazer uma contribuição para mantê-la e incluir mais lugares. Valores em pesos uruguaios ($U 300 ≈ US$7)."});
 Object.assign(T.es,{cult:"Cultura",cuT:"Candombe, Carnaval y tango",cuS:"Las costumbres y la música que hacen a Uruguay."});
 Object.assign(T.en,{cult:"Culture",cuT:"Candombe, Carnival and tango",cuS:"The traditions and music that make Uruguay."});
 Object.assign(T.pt,{cult:"Cultura",cuT:"Candombe, Carnaval e tango",cuS:"Os costumes e a música que fazem o Uruguai."});
@@ -646,7 +647,7 @@ function fxCard(){
 function renderInfo(){$("#info").innerHTML=fxCard()+I.map(x=>`<article class="card"><h3>${esc(x.h[L])}</h3><p>${esc(x.d[L])}</p></article>`).join("")}
 function renderText(){
   const t=T[L];document.documentElement.lang=L;
-  $("#sub").textContent=t.sub;$("#fromL").textContent=t.fromL;$("#fromN").textContent=t.fromN;$("#foot").textContent=t.foot;$("#cofT").textContent=t.cofT;$("#cofD").textContent=t.cofD;$("#cofB").textContent=t.cofB;$("#priv").textContent=t.priv;
+  $("#sub").textContent=t.sub;$("#fromL").textContent=t.fromL;$("#fromN").textContent=t.fromN;$("#foot").textContent=t.foot;$("#cofT").textContent=t.cofT;$("#cofD").textContent=t.cofD;$("#priv").textContent=t.priv;
   $("#t-places").textContent=t.places;$("#t-food").textContent=t.food;$("#t-info").textContent=t.info;
   $("#q").placeholder=t.q;document.querySelectorAll(".chip").forEach(c=>c.textContent=t[c.dataset.f]);
   $("#t-rest").textContent=t.rest;$("#t-route").textContent=t.route;$("#t-cult").textContent=t.cult;$("#rq").placeholder=t.rq;$("#rnote").textContent=t.rnote;$("#addT").textContent=t.addT;
@@ -717,6 +718,10 @@ $("#sheetList").addEventListener("click",e=>{
 $("#q").addEventListener("input",renderPlaces);
 $("#places").addEventListener("click",e=>{const b=e.target.closest(".say");if(b)say(+b.dataset.i)});
 
+// ===== Colaboraciones (links de Mercado Pago, uno por monto). Un botón solo aparece si tiene link. =====
+const DONACIONES=[{monto:300, url:"https://mpago.la/2sJ4LKG"},{monto:400, url:"https://mpago.la/2EoVace"},{monto:500, url:"https://mpago.la/33tBTfK"}];
+{const ok=DONACIONES.filter(d=>/^https:\/\//.test(d.url));
+ if(ok.length){$("#donB").innerHTML=ok.map(d=>`<a class="btn go" href="${d.url}" target="_blank" rel="noopener">💙 $${d.monto}</a>`).join("");$("#coffee").hidden=false}}
 // ===== Contador de visitas anónimo (Supabase, igual que Fanáticos de la Playa) =====
 const SUPABASE_URL="https://sgilsmuazyphvclxdeoi.supabase.co";
 const SUPABASE_KEY="sb_publishable_W69j7lDdPAaizqlz0RSctg_bjth2Jzk"; // clave pública
