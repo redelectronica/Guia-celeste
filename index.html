@@ -130,6 +130,12 @@ textarea{width:100%;min-height:110px;font:14px Archivo,sans-serif;border:1px sol
 .donb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(92vw,420px);background:#0f2236;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.pais dl{margin:0;display:grid;gap:0}
+.pais dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pais dt{font-weight:700;color:light-dark(#1d5d96,#8fc6ef)}
+:root[data-theme=light] .pais dt{color:#1d5d96}:root[data-theme=dark] .pais dt{color:#8fc6ef}
+.pais dd{margin:0}
+@media(max-width:480px){.pais dl div{grid-template-columns:1fr;gap:2px}}
 footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:15px;padding:10px 2px}}
 .rhead h2{font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
@@ -305,6 +311,8 @@ T.es.gpsWait="Buscando tu ubicación…";T.en.gpsWait="Finding your location…"
 T.es.gpsErr="No pude obtener tu ubicación. Revisá que el GPS esté activado o elegí un lugar de la lista.";T.en.gpsErr="Couldn't get your location. Check that location is on, or pick a place from the list.";T.pt.gpsErr="Não consegui obter sua localização. Verifique se o GPS está ativado ou escolha um lugar da lista.";
 T.es.novoice="Este equipo no tiene una voz en español instalada. En el celular suele funcionar bien.";T.en.novoice="This device has no English voice installed.";T.pt.novoice="Este aparelho não tem uma voz em português instalada. No celular costuma funcionar bem.";
 T.es.h1="Guía Celeste Digital para Turistas";T.en.h1="Guía Celeste Digital Tourist Guide";T.pt.h1="Guía Celeste Digital para Turistas";
+T.es.paisT="Datos de Uruguay";T.en.paisT="Uruguay at a glance";T.pt.paisT="Dados do Uruguai";
+T.es.paisN="Población: INE, Censo 2023. Datos a diciembre de 2026.";T.en.paisN="Population: INE, 2023 census. Data as of December 2026.";T.pt.paisN="População: INE, Censo 2023. Dados de dezembro de 2026.";
 T.es.pick="¿Dónde estás?";T.en.pick="Where are you?";T.pt.pick="Onde você está?";
 T.es.shop="Shoppings";T.en.shop="Malls";T.pt.shop="Shoppings";
 Object.assign(T.es,{fxT:"Cotización del dólar, euro y real",fxB:"Compra",fxV:"Venta",fxTip:"Precios de referencia en pesos uruguayos al {d}. Cambian todos los días. Cuando cambiás tu moneda por pesos, te pagan el precio de compra.",fxQ:"Tengo",fxM:"Moneda",fxSrc:"Calculado con el precio de compra de referencia. El valor real depende del banco o casa de cambio.",fxLink:"Ver cotización de hoy (BROU)"});
@@ -643,7 +651,24 @@ function fxCard(){
   <p class="note">${t.fxSrc}</p>
   <div class="acts"><a class="btn go" href="https://www.brou.com.uy/" target="_blank" rel="noopener">${t.fxLink}</a></div></article>`;
 }
-function renderInfo(){$("#info").innerHTML=fxCard()+I.map(x=>`<article class="card"><h3>${esc(x.h[L])}</h3><p>${esc(x.d[L])}</p></article>`).join("")}
+const PAIS=[
+ [s("Nombre oficial","Official name","Nome oficial"),s("República Oriental del Uruguay")],
+ [s("Capital","Capital","Capital"),s("Montevideo")],
+ [s("Habitantes","Population","Habitantes"),s("3.499.451 (Censo 2023)","3,499,451 (2023 census)","3.499.451 (Censo 2023)")],
+ [s("Habitantes de Montevideo","Montevideo population","Habitantes de Montevidéu"),s("1.302.721 (Censo 2023), más de un tercio del país","1,302,721 (2023 census), over a third of the country","1.302.721 (Censo 2023), mais de um terço do país")],
+ [s("Superficie","Area","Área"),s("175.016 km²")],
+ [s("Departamentos","Departments","Departamentos"),s("19, cada uno con su intendencia","19, each with its own local government","19, cada um com sua prefeitura")],
+ [s("Gobierno","Government","Governo"),s("República democrática presidencialista. Presidente y Parlamento se eligen cada 5 años.","Presidential democratic republic. President and Parliament are elected every 5 years.","República democrática presidencialista. Presidente e Parlamento são eleitos a cada 5 anos.")],
+ [s("Presidente","President","Presidente"),s("Yamandú Orsi (Frente Amplio), período 2025-2030","Yamandú Orsi (Frente Amplio), 2025-2030 term","Yamandú Orsi (Frente Amplio), mandato 2025-2030")],
+ [s("Vicepresidenta","Vice President","Vice-presidente"),s("Carolina Cosse")],
+ [s("Independencia","Independence","Independência"),s("25 de agosto de 1825 (feriado nacional)","August 25, 1825 (national holiday)","25 de agosto de 1825 (feriado nacional)")],
+ [s("Idioma","Language","Idioma"),s("Español","Spanish","Espanhol")],
+ [s("Moneda","Currency","Moeda"),s("Peso uruguayo ($U)","Uruguayan peso ($U)","Peso uruguaio ($U)")],
+ [s("Hora","Time zone","Fuso horário"),s("UTC−3, sin horario de verano","UTC−3, no daylight saving time","UTC−3, sem horário de verão")],
+ [s("Código telefónico","Phone code","Código telefônico"),s("+598")]
+];
+function paisCard(){return `<article class="card fx pais"><h3>${T[L].paisT}</h3><dl>${PAIS.map(([k,v])=>`<div><dt>${esc(k[L])}</dt><dd>${esc(v[L])}</dd></div>`).join("")}</dl><p class="note">${T[L].paisN}</p></article>`}
+function renderInfo(){$("#info").innerHTML=paisCard()+fxCard()+I.map(x=>`<article class="card"><h3>${esc(x.h[L])}</h3><p>${esc(x.d[L])}</p></article>`).join("")}
 function renderText(){
   const t=T[L];document.documentElement.lang=L;
   $("#sub").textContent=t.sub;$("#fromL").textContent=t.fromL;$("#fromN").textContent=t.fromN;$("#foot").textContent=t.foot;$("#h1").textContent=t.h1;$("#cofT").textContent=t.cofT;$("#cofD").textContent=t.cofD;$("#priv").textContent=t.priv;

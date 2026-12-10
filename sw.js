@@ -1,6 +1,6 @@
 // Guía Celeste: permite instalar la app y abrirla aunque no haya conexión.
 // Siempre intenta traer la versión nueva; si no hay internet, usa la última guardada.
-const CACHE = "gc-v4";
+const CACHE = "gc-v5";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
