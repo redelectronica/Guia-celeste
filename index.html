@@ -127,7 +127,7 @@ textarea{width:100%;min-height:110px;font:14px Archivo,sans-serif;border:1px sol
 .coffee h2{margin:0 0 6px;font-size:22px;color:light-dark(#1d5d96,#8fc6ef)}
 :root[data-theme=light] .coffee h2{color:#1d5d96}:root[data-theme=dark] .coffee h2{color:#8fc6ef}
 .coffee p{margin:0 auto 12px;max-width:52ch}
-.donb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}
+.donb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:260px;margin:0 auto}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(92vw,420px);background:#0f2236;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .pais dl{margin:0;display:grid;gap:0}
@@ -320,8 +320,8 @@ Object.assign(T.en,{fxT:"Dollar, euro and real exchange rates",fxB:"Buy",fxV:"Se
 Object.assign(T.pt,{fxT:"Cotação do dólar, euro e real",fxB:"Compra",fxV:"Venda",fxTip:"Valores de referência em pesos uruguaios em {d}. Mudam todos os dias. Quando você troca sua moeda por pesos, recebe o valor de compra.",fxQ:"Tenho",fxM:"Moeda",fxSrc:"Calculado com o valor de compra de referência. O valor real depende do banco ou casa de câmbio.",fxLink:"Cotação de hoje (BROU)"});
 T.es.hist="La historia del chivito";T.en.hist="The story of the chivito";T.pt.hist="A história do chivito";
 Object.assign(T.es,{cofT:"Colaborá con la guía",cofD:"La Guía Celeste es gratis y sin publicidad. Si te sirvió, podés hacer una colaboración para mantenerla y sumar más lugares."});
-Object.assign(T.en,{cofT:"Support the guide",cofD:"Guía Celeste is free and ad-free. If it helped you, you can make a contribution to keep it going and add more places. Amounts in Uruguayan pesos ($U 300 ≈ US$7)."});
-Object.assign(T.pt,{cofT:"Apoie o guia",cofD:"A Guía Celeste é grátis e sem publicidade. Se ela te ajudou, você pode fazer uma contribuição para mantê-la e incluir mais lugares. Valores em pesos uruguaios ($U 300 ≈ US$7)."});
+Object.assign(T.en,{cofT:"Support the guide",cofD:"Guía Celeste is free and ad-free. If it helped you, you can make a contribution to keep it going and add more places. Amounts in Uruguayan pesos ($U 400 ≈ US$10)."});
+Object.assign(T.pt,{cofT:"Apoie o guia",cofD:"A Guía Celeste é grátis e sem publicidade. Se ela te ajudou, você pode fazer uma contribuição para mantê-la e incluir mais lugares. Valores em pesos uruguaios ($U 400 ≈ US$10)."});
 Object.assign(T.es,{cult:"Cultura",cuT:"Candombe, Carnaval y tango",cuS:"Las costumbres y la música que hacen a Uruguay."});
 Object.assign(T.en,{cult:"Culture",cuT:"Candombe, Carnival and tango",cuS:"The traditions and music that make Uruguay."});
 Object.assign(T.pt,{cult:"Cultura",cuT:"Candombe, Carnaval e tango",cuS:"Os costumes e a música que fazem o Uruguai."});
@@ -768,7 +768,7 @@ $("#q").addEventListener("input",renderPlaces);
 $("#places").addEventListener("click",e=>{const b=e.target.closest(".say");if(b)say(+b.dataset.i)});
 
 // ===== Colaboraciones (links de Mercado Pago, uno por monto). Un botón solo aparece si tiene link. =====
-const DONACIONES=[{monto:300, url:"https://mpago.la/2sJ4LKG"},{monto:400, url:"https://mpago.la/2EoVace"},{monto:500, url:"https://mpago.la/33tBTfK"}];
+const DONACIONES=[{monto:400, url:"https://mpago.la/2EoVace"},{monto:500, url:"https://mpago.la/33tBTfK"}];
 {const ok=DONACIONES.filter(d=>/^https:\/\//.test(d.url));
  if(ok.length){$("#donB").innerHTML=ok.map(d=>`<a class="btn go" href="${d.url}" target="_blank" rel="noopener">💙 $${d.monto}</a>`).join("");$("#coffee").hidden=false}}
 // ===== Contador de visitas anónimo (Supabase, igual que Fanáticos de la Playa) =====
@@ -784,7 +784,12 @@ function contarVisita(){
   const h={apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"};if(!SUPABASE_KEY.startsWith("sb_"))h.Authorization="Bearer "+SUPABASE_KEY;
   fetch(`${SUPABASE_URL}/rest/v1/guia_visitas`,{method:"POST",headers:h,body:JSON.stringify({visitante:visitanteId(),instalada:standalone,idioma:L,origen})}).catch(()=>{});
 }
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register("sw.js").then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{});
+  // cuando llega una versión nueva, recarga una vez sola para mostrarla
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});
+}
 try{const l=localStorage.getItem("gc-lang");if(T[l]){L=l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L))}
   const f=+localStorage.getItem("gc-from");if(FROM[f])from=f}catch(e){}
 all();
