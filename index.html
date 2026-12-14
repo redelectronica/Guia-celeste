@@ -174,11 +174,6 @@ footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13p
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.riv{background:#173a57;color:#cfe8fb}}
 .sbody .say{height:40px;padding:0 14px;font-size:14px}
 @media (prefers-reduced-motion:no-preference){.ray{transform-origin:center;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
-
-.chofer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid #1d5d96;border-radius:14px;padding:10px 12px;margin:0 0 12px}
-.chofer .ci{flex:1 1 170px;min-width:0}.chofer b{display:block;color:#1d5d96;font-size:1.02rem}.chofer small{color:#555;display:block;line-height:1.3}
-.chofer .cb{display:flex;gap:8px;flex:0 0 auto}.chofer a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;white-space:nowrap}
-.chofer .wa{background:#1f9d55}.chofer .tel{background:#1d5d96}
 </style>
 </head>
 <body>
@@ -243,7 +238,6 @@ footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13p
 </header>
 
 <main>
-  <div id="chofer" class="chofer" hidden></div>
   <div class="from">
     <span id="fromL" class="fl">Estoy en</span>
     <button id="fromBtn" type="button" class="pick" aria-haspopup="dialog"><span id="fromTx"></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -739,29 +733,9 @@ function renderText(){
   $("#t-rest").textContent=t.rest;$("#t-route").textContent=t.route;$("#t-cult").textContent=t.cult;$("#rq").placeholder=t.rq;$("#rnote").textContent=t.rnote;$("#addT").textContent=t.addT;
   ["mn","mz","mt","mp","md"].forEach(k=>$("#l-"+k).textContent=t[k]);$("#addB").textContent=t.add;$("#copyB").textContent=t.copy;
 }
-// ===== Chofer: cada vehículo tiene su QR (?c=10). La guía recuerda al chofer para que el turista lo pueda volver a llamar. =====
-// Para agregar un chofer: "número de móvil":{n:"Nombre",w:"598 + celular sin el 0"}. Solo con su permiso.
-const CHOFERES={"10":{n:"Pablo",w:"59898660494"}};
-const CH_T={es:["Tu chofer","Móvil","Guardá su contacto para tu próximo viaje.","Llamar","Hola, tengo la Guía Uruguay Digital. Quisiera un taxi."],
- en:["Your driver","Car","Save his contact for your next ride.","Call","Hi, I have the Guía Uruguay Digital. I'd like a taxi."],
- pt:["Seu motorista","Carro","Guarde o contato para a próxima viagem.","Ligar","Olá, tenho a Guía Uruguay Digital. Gostaria de um táxi."],
- fr:["Votre chauffeur","Voiture","Gardez son contact pour votre prochain trajet.","Appeler","Bonjour, j'ai la Guía Uruguay Digital. Je voudrais un taxi."],
- it:["Il tuo autista","Auto","Salva il suo contatto per il prossimo viaggio.","Chiama","Ciao, ho la Guía Uruguay Digital. Vorrei un taxi."],
- ja:["あなたの運転手","車両","次の移動のために連絡先を保存してください。","電話","こんにちは、Guía Uruguay Digitalを見ました。タクシーをお願いします。"]};
-let CHOF=null;
-{const q=new URLSearchParams(location.search),c=((q.get("c")||"").match(/\d{1,4}/g)||[]).slice(0,4).join(","),n=(q.get("n")||"").trim().slice(0,30),w=(q.get("w")||"").replace(/\D/g,"");
- // el chofer arma su propio QR en chofer.html: el link trae nombre (n), móvil (c) y WhatsApp (w)
- if(n&&/^\d{8,15}$/.test(w)){CHOF={n,w,m:c};try{localStorage.setItem("gc-chofer-d",JSON.stringify(CHOF))}catch(e){}}
- else if(c&&CHOFERES[c]){CHOF={...CHOFERES[c],m:c};try{localStorage.setItem("gc-chofer-d",JSON.stringify(CHOF))}catch(e){}}
- else{try{const d=JSON.parse(localStorage.getItem("gc-chofer-d")||"null");if(d&&d.n&&/^\d{8,15}$/.test(d.w))CHOF=d}catch(e){}
-  if(!CHOF){let k=null;try{k=localStorage.getItem("gc-chofer")}catch(e){}if(k&&CHOFERES[k])CHOF={...CHOFERES[k],m:k}}}}
-const CH_PL={es:["Móviles"," y "],en:["Cars"," & "],pt:["Carros"," e "],fr:["Voitures"," et "],it:["Auto"," e "],ja:["車両","・"]};
-function movTxt(m,t){const v=String(m||"").split(",").filter(Boolean);if(!v.length)return"";const pl=CH_PL[L]||CH_PL.es;
-  return v.length===1?t[1]+" "+v[0]:pl[0]+" "+v.slice(0,-1).join(", ")+pl[1]+v[v.length-1]}
-function renderChofer(){const box=$("#chofer");if(!box)return;if(!CHOF){box.hidden=true;return}
-  const t=CH_T[L]||CH_T.es,mv=movTxt(CHOF.m,t),msg=encodeURIComponent(t[4]+(mv?" ("+mv+")":""));
-  box.innerHTML=`<div class="ci"><b>🚕 ${t[0]}: ${esc(CHOF.n)}${mv?` · ${esc(mv)}`:""}</b><small>${t[2]}</small></div><div class="cb"><a class="wa" href="https://wa.me/${CHOF.w}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="tel" href="tel:+${CHOF.w}">📞 ${t[3]}</a></div>`;box.hidden=false}
-function all(){renderChofer();renderText();renderAds();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
+// se quitó el contacto del chofer: borrar datos guardados de pruebas anteriores
+try{["gc-chofer","gc-chofer-d"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+function all(){renderText();renderAds();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
 
 let VOICES=[];
 function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000)}
