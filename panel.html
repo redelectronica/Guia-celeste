@@ -117,7 +117,7 @@ function mostrar(d){
     tile(d.mes_personas,"personas en 30 días") +
     tile(d.total_personas,"personas desde el inicio") +
     tile(d.instalada_personas,"la usan instalada (30 días)") +
-    tile(d.qr_personas,"entraron por el QR del taxi (30 días)")+tile(d.idiomas&&d.idiomas.es||0,"en español (30 días)")+tile(d.idiomas&&d.idiomas.en||0,"en inglés (30 días)")+tile(d.idiomas&&d.idiomas.pt||0,"en portugués (30 días)")+tile(d.idiomas&&d.idiomas.fr||0,"en francés (30 días)")+tile(d.idiomas&&d.idiomas.it||0,"en italiano (30 días)");
+    tile(d.qr_personas,"entraron por el QR del taxi (30 días)")+tile(d.idiomas&&d.idiomas.es||0,"en español (30 días)")+tile(d.idiomas&&d.idiomas.en||0,"en inglés (30 días)")+tile(d.idiomas&&d.idiomas.pt||0,"en portugués (30 días)")+tile(d.idiomas&&d.idiomas.fr||0,"en francés (30 días)")+tile(d.idiomas&&d.idiomas.it||0,"en italiano (30 días)")+tile(d.idiomas&&d.idiomas.ja||0,"en japonés (30 días)");
   dibujar(d.por_dia || []);
   $("tbody").innerHTML = (d.por_dia||[]).slice(-7).reverse().map(x=>`<tr><td>${fecha(x.dia)}</td><td>${fmtN(x.personas)}</td><td>${fmtN(x.nuevas)}</td><td>${fmtN(x.visitas)}</td></tr>`).join("");
   ["data","chartcard","tablecard","actions"].forEach(id=>$(id).hidden=false);

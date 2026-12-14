@@ -20,7 +20,7 @@ header img{width:44px;height:44px;border-radius:10px}
 header h1{margin:0;font-size:22px;line-height:1.1}
 header p{margin:2px 0 0;font-size:14px;opacity:.9}
 main{max-width:640px;margin:0 auto;padding:16px max(4vw,16px) 32px}
-.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .langs button{min-height:64px;border:2px solid var(--soft);background:#fff;border-radius:14px;font:800 15px Archivo,sans-serif;color:var(--deep);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .langs button span{font-size:24px;line-height:1}
 .langs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
@@ -44,6 +44,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <button data-l="pt" aria-pressed="false"><span>🇧🇷</span>PT</button>
     <button data-l="fr" aria-pressed="false"><span>🇫🇷</span>FR</button>
     <button data-l="it" aria-pressed="false"><span>🇮🇹</span>IT</button>
+    <button data-l="ja" aria-pressed="false"><span>🇯🇵</span>JA</button>
   </div>
   <div class="msg" id="msg" aria-live="polite"></div>
   <button class="play" id="play" aria-pressed="false">🔊 Escuchar</button>
@@ -53,11 +54,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <script>
 {
 const M={
-es:{t:"¡Bienvenido a Uruguay! Le regalo la Guía Celeste, una guía digital gratuita para turistas, con los lugares, los paseos y las comidas que no se puede perder. Escanee este código QR con la cámara de su celular y ábrala. La puede usar en español, inglés, portugués, francés o italiano. ¡Que disfrute su estadía!",p:"🔊 Escuchar",s:"Escanee con la cámara",v:["es-uy","es-ar","es-419","es-mx","es-us","es-es","es"],f:"es-419"},
-en:{t:"Welcome to Uruguay! Here is a gift for you: Guía Celeste, a free digital guide for tourists, with the places, outings and food you can't miss. Scan this QR code with your phone camera to open it. You can use it in English, Spanish, Portuguese, French or Italian. Enjoy your stay!",p:"🔊 Listen",s:"Scan with your camera",v:["en-us","en-gb","en"],f:"en-US"},
-pt:{t:"Bem-vindo ao Uruguai! Tenho um presente para você: a Guía Celeste, um guia digital gratuito para turistas, com os lugares, os passeios e as comidas que você não pode perder. Escaneie este código QR com a câmera do celular para abri-lo. Você pode usá-lo em português, espanhol, inglês, francês ou italiano. Aproveite a sua estadia!",p:"🔊 Ouvir",s:"Escaneie com a câmera",v:["pt-br","pt"],f:"pt-BR"},
-fr:{t:"Bienvenue en Uruguay ! Voici un cadeau pour vous : la Guía Celeste, un guide numérique gratuit pour les touristes, avec les lieux, les balades et les plats à ne pas manquer. Scannez ce code QR avec l'appareil photo de votre téléphone pour l'ouvrir. Vous pouvez l'utiliser en français, espagnol, anglais, portugais ou italien. Bon séjour !",p:"🔊 Écouter",s:"Scannez avec l'appareil photo",v:["fr-fr","fr-ca","fr"],f:"fr-FR"},
-it:{t:"Benvenuti in Uruguay! Ecco un regalo per voi: la Guía Celeste, una guida digitale gratuita per turisti, con i luoghi, le passeggiate e i piatti da non perdere. Inquadrate questo codice QR con la fotocamera del telefono per aprirla. Potete usarla in italiano, spagnolo, inglese, portoghese o francese. Buon soggiorno!",p:"🔊 Ascolta",s:"Inquadrate con la fotocamera",v:["it-it","it"],f:"it-IT"}
+es:{t:"¡Bienvenido a Uruguay! Le regalo la Guía Celeste, una guía digital gratuita para turistas, con los lugares, los paseos y las comidas que no se puede perder. Escanee este código QR con la cámara de su celular y ábrala. La puede usar en español, inglés, portugués, francés, italiano o japonés. ¡Que disfrute su estadía!",p:"🔊 Escuchar",s:"Escanee con la cámara",v:["es-uy","es-ar","es-419","es-mx","es-us","es-es","es"],f:"es-419"},
+en:{t:"Welcome to Uruguay! Here is a gift for you: Guía Celeste, a free digital guide for tourists, with the places, outings and food you can't miss. Scan this QR code with your phone camera to open it. You can use it in English, Spanish, Portuguese, French, Italian or Japanese. Enjoy your stay!",p:"🔊 Listen",s:"Scan with your camera",v:["en-us","en-gb","en"],f:"en-US"},
+pt:{t:"Bem-vindo ao Uruguai! Tenho um presente para você: a Guía Celeste, um guia digital gratuito para turistas, com os lugares, os passeios e as comidas que você não pode perder. Escaneie este código QR com a câmera do celular para abri-lo. Você pode usá-lo em português, espanhol, inglês, francês, italiano ou japonês. Aproveite a sua estadia!",p:"🔊 Ouvir",s:"Escaneie com a câmera",v:["pt-br","pt"],f:"pt-BR"},
+fr:{t:"Bienvenue en Uruguay ! Voici un cadeau pour vous : la Guía Celeste, un guide numérique gratuit pour les touristes, avec les lieux, les balades et les plats à ne pas manquer. Scannez ce code QR avec l'appareil photo de votre téléphone pour l'ouvrir. Vous pouvez l'utiliser en français, espagnol, anglais, portugais, italien ou japonais. Bon séjour !",p:"🔊 Écouter",s:"Scannez avec l'appareil photo",v:["fr-fr","fr-ca","fr"],f:"fr-FR"},
+it:{t:"Benvenuti in Uruguay! Ecco un regalo per voi: la Guía Celeste, una guida digitale gratuita per turisti, con i luoghi, le passeggiate e i piatti da non perdere. Inquadrate questo codice QR con la fotocamera del telefono per aprirla. Potete usarla in italiano, spagnolo, inglese, portoghese, francese o giapponese. Buon soggiorno!",p:"🔊 Ascolta",s:"Inquadrate con la fotocamera",v:["it-it","it"],f:"it-IT"},
+ja:{t:"ウルグアイへようこそ！観光客向けの無料デジタルガイド「グイア・セレステ」をプレゼントします。見逃せない観光地、散策、グルメを紹介しています。スマートフォンのカメラでこのQRコードを読み取って開いてください。日本語、スペイン語、英語、ポルトガル語、フランス語、イタリア語で使えます。素敵な滞在を！",p:"🔊 聞く",s:"カメラで読み取ってください",v:["ja-jp","ja"],f:"ja-JP"}
 };
 let L="es",VOICES=[],speaking=false;
 const $=s=>document.querySelector(s);

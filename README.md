@@ -1,7 +1,7 @@
 # Guía Celeste Uruguay
 
 Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito.
-Guía gratis para turistas, en español, inglés, portugués, francés e italiano.
+Guía gratis para turistas, en español, inglés, portugués, francés, italiano y japonés.
 
 **Abrir la guía:** https://redelectronica.github.io/Guia-celeste/
 **Link para el QR del taxi:** https://redelectronica.github.io/Guia-celeste/?qr=1
