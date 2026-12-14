@@ -1,4 +1,4 @@
-# Guía Celeste Uruguay
+# Guía Uruguay Digital Uruguay
 
 Los lugares, los paseos y las comidas que no te podés perder de nuestro paisito.
 Guía gratis para turistas, en español, inglés, portugués, francés, italiano y japonés.

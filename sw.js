@@ -1,6 +1,6 @@
-// Guía Celeste: permite instalar la app y abrirla aunque no haya conexión.
+// Guía Uruguay Digital: permite instalar la app y abrirla aunque no haya conexión.
 // Siempre intenta traer la versión nueva; si no hay internet, usa la última guardada.
-const CACHE = "gc-v16";
+const CACHE = "gc-v17";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
