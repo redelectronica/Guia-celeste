@@ -136,6 +136,21 @@ textarea{width:100%;min-height:110px;font:14px Archivo,sans-serif;border:1px sol
 :root[data-theme=light] .pais dt{color:#1d5d96}:root[data-theme=dark] .pais dt{color:#8fc6ef}
 .pais dd{margin:0}
 @media(max-width:480px){.pais dl div{grid-template-columns:1fr;gap:2px}}
+.ads{margin:0 0 16px;position:relative}
+.adtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
+.adtrack::-webkit-scrollbar{display:none}
+.ad{flex:0 0 100%;scroll-snap-align:start;position:relative;display:block;aspect-ratio:2/1;max-height:220px;color:#fff;text-decoration:none;overflow:hidden;border-radius:16px}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,30,.85),rgba(10,20,30,0) 65%)}
+.adtag{position:absolute;top:10px;left:10px;z-index:1;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#0f2236;border-radius:999px;padding:3px 10px}
+.adtx{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.adtx b{font-size:19px;line-height:1.2}
+.adtx span{font-size:14px;line-height:1.35;opacity:.95}
+.adtx em{font-style:normal;font-weight:800;font-size:14px;color:#f2b705}
+.addots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.addots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.addots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.addots button[aria-current]::before{background:var(--sky);width:10px;height:10px}
 footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:15px;padding:10px 2px}}
 .rhead h2{font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
@@ -261,6 +276,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13p
     <ol class="route" id="route"></ol>
   </section>
   <section id="v-rest" hidden>
+    <div class="ads" data-sec="rest"></div>
     <div class="bar">
       <input id="rq" type="search" placeholder="Buscar restaurante">
       <select id="rt" aria-label="Tipo"></select>
@@ -281,7 +297,8 @@ footer{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;font-size:13p
       <textarea id="copyTx" readonly hidden></textarea>
     </form>
   </section>
-  <section id="v-food" hidden><div class="grid" id="food"></div></section>
+  <section id="v-food" hidden>
+    <div class="ads" data-sec="food"></div><div class="grid" id="food"></div></section>
   <section id="v-cult" hidden>
     <div class="rhead"><h2 id="cuT">Candombe y Carnaval</h2><p id="cuS"></p></div>
     <div class="grid" id="cult"></div>
@@ -316,6 +333,7 @@ T.es.novoice="Este equipo no tiene una voz en español instalada. En el celular 
 T.es.h1="Guía Celeste Digital para Turistas";T.en.h1="Guía Celeste Digital Tourist Guide";T.pt.h1="Guía Celeste Digital para Turistas";
 T.es.paisT="Datos de Uruguay";T.en.paisT="Uruguay at a glance";T.pt.paisT="Dados do Uruguai";
 T.es.paisN="Población: INE, Censo 2023. Datos a diciembre de 2026.";T.en.paisN="Population: INE, 2023 census. Data as of December 2026.";T.pt.paisN="População: INE, Censo 2023. Dados de dezembro de 2026.";
+T.es.adTag="Destacado";T.en.adTag="Featured";T.pt.adTag="Destaque";T.es.adDemo="Ejemplo";T.en.adDemo="Sample";T.pt.adDemo="Exemplo";
 T.es.pick="¿Dónde estás?";T.en.pick="Where are you?";T.pt.pick="Onde você está?";
 T.es.shop="Shoppings";T.en.shop="Malls";T.pt.shop="Shoppings";
 Object.assign(T.es,{fxT:"Cotización del dólar, euro y real",fxB:"Compra",fxV:"Venta",fxTip:"Precios de referencia en pesos uruguayos al {d}. Cambian todos los días. Cuando cambiás tu moneda por pesos, te pagan el precio de compra.",fxQ:"Tengo",fxM:"Moneda",fxSrc:"Calculado con el precio de compra de referencia. El valor real depende del banco o casa de cambio.",fxLink:"Ver cotización de hoy (BROU)"});
@@ -513,6 +531,38 @@ const CU=[
 {h:s("Los tablados","Tablados (neighbourhood stages)","Os tablados"),d:s("Escenarios armados en los barrios de Montevideo y del interior, donde los conjuntos actúan todas las noches de febrero y parte de marzo. Es la forma más popular y barata de vivir el Carnaval, cerca de la gente del barrio.","Stages set up in neighbourhoods across Montevideo and the countryside, where groups perform every night through February and part of March. The most popular and affordable way to enjoy Carnival, among the locals.","Palcos montados nos bairros de Montevidéu e do interior, onde os grupos se apresentam todas as noites de fevereiro e parte de março. É a forma mais popular e barata de viver o Carnaval, perto da gente do bairro."),t:s("Preguntá en tu hotel o al taxista cuál es el tablado más cercano esa noche.","Ask at your hotel, or your taxi driver, which tablado is closest that night.","Pergunte no hotel ou ao taxista qual é o tablado mais perto naquela noite.")},
 {h:s("Tango","Tango","Tango"),d:s("El tango también es rioplatense: en 2009 la UNESCO lo declaró patrimonio junto a la Argentina. La Cumparsita, el tango más famoso del mundo, lo compuso en Montevideo el uruguayo Gerardo Matos Rodríguez.","Tango is from the River Plate too: in 2009 UNESCO declared it heritage jointly with Argentina. La Cumparsita, the world's most famous tango, was composed in Montevideo by Uruguayan Gerardo Matos Rodríguez.","O tango também é do Rio da Prata: em 2009 a UNESCO o declarou patrimônio junto com a Argentina. La Cumparsita, o tango mais famoso do mundo, foi composto em Montevidéu pelo uruguaio Gerardo Matos Rodríguez."),t:s("En la Ciudad Vieja hay milongas y espectáculos de tango varias noches por semana.","The Old Town has milongas and tango shows several nights a week.","Na Cidade Velha há milongas e shows de tango várias noites por semana.")}
 ];
+// ===== Carrusel de publicidad por sección =====
+// Avisos reales: agregarlos en ADS con demo:false. Los de ejemplo (demo:true) solo se ven abriendo la guía con ?demo en la dirección.
+const ADS={
+ food:[
+  {demo:true,name:"Tu parrilla acá",text:"Asado a la leña, mediodía y noche. Mostrá esta app y te invitamos el postre.",img:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%237a2e12'/><stop offset='1' stop-color='%23281008'/></linearGradient><radialGradient id='f' cx='.5' cy='1' r='.8'><stop offset='0' stop-color='%23ffcf4a'/><stop offset='.5' stop-color='%23f2701a'/><stop offset='1' stop-color='%23f2701a' stop-opacity='0'/></radialGradient></defs><rect width='400' height='200' fill='url(%23a)'/><ellipse cx='200' cy='200' rx='220' ry='90' fill='url(%23f)'/><g stroke='%23222' stroke-width='6'><path d='M40 120H360M40 140H360M40 100H360'/></g><g fill='%23a0441e'><rect x='70' y='86' width='90' height='26' rx='12'/><rect x='180' y='90' width='70' height='22' rx='11'/><rect x='265' y='84' width='80' height='28' rx='13'/></g><g fill='%23d9733a' opacity='.6'><rect x='78' y='90' width='70' height='6' rx='3'/><rect x='272' y='88' width='60' height='6' rx='3'/></g></svg>",cta:"Cómo llegar",url:"https://www.google.com/maps"},
+  {demo:true,name:"Tu panchería acá",text:"Los panchos más ricos de la ciudad, abiertos hasta tarde.",img:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><rect width='400' height='200' fill='%23f6c443'/><circle cx='330' cy='40' r='70' fill='%23ffe08a'/><ellipse cx='200' cy='125' rx='150' ry='42' fill='%23d9953a'/><rect x='60' y='95' width='280' height='34' rx='17' fill='%23a4442a'/><path d='M75 105 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0' fill='none' stroke='%23f2d22a' stroke-width='7' stroke-linecap='round'/><ellipse cx='200' cy='140' rx='150' ry='28' fill='%23e8a94c'/></svg>",cta:"Ver menú",url:"https://www.google.com/maps"},
+  {demo:true,name:"Tu restaurante de pescados acá",text:"Pesca del día frente al río. Reservas por WhatsApp.",img:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><rect width='400' height='200' fill='%232f7fc4'/><path d='M0 150 Q100 130 200 150 T400 150V200H0Z' fill='%231d5d96'/><g fill='%23e7f2fb'><path d='M120 100 q60 -50 130 0 q-70 50 -130 0Z'/><path d='M250 100 l40 -28 v56Z'/></g><circle cx='145' cy='94' r='6' fill='%230f2236'/><g stroke='%23fff' stroke-opacity='.5' stroke-width='4' fill='none'><path d='M30 60h60M300 40h50M60 170h70'/></g></svg>",cta:"Reservar",url:"https://www.google.com/maps"}
+ ],
+ rest:[]
+};
+ADS.rest=ADS.food;
+const SHOW_DEMO=new URLSearchParams(location.search).has("demo");
+function renderAds(){
+  document.querySelectorAll(".ads").forEach(box=>{
+    const list=(ADS[box.dataset.sec]||[]).filter(a=>!a.demo||SHOW_DEMO);
+    if(!list.length){box.hidden=true;box.innerHTML="";return}
+    box.hidden=false;
+    box.innerHTML=`<div class="adtrack">${list.map((a,i)=>`<a class="ad" href="${esc(a.url)}" target="_blank" rel="noopener" data-i="${i}">
+      <img src="${a.img}" alt="">
+      <span class="adtag">${T[L].adTag}${a.demo?" · "+T[L].adDemo:""}</span>
+      <span class="adtx"><b>${esc(a.name)}</b><span>${esc(a.text)}</span><em>${esc(a.cta)} →</em></span></a>`).join("")}</div>
+      ${list.length>1?`<div class="addots">${list.map((_,i)=>`<button aria-label="${i+1}" data-d="${i}"${i?"":' aria-current="true"'}></button>`).join("")}</div>`:""}`;
+    const tr=box.querySelector(".adtrack"),dots=[...box.querySelectorAll(".addots button")];
+    const go=i=>{const w=tr.clientWidth;tr.scrollTo({left:i*w,behavior:"smooth"})};
+    tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));dots.forEach((d,j)=>d.toggleAttribute("aria-current",j===i))},{passive:true});
+    dots.forEach(d=>d.addEventListener("click",()=>{box._hold=true;go(+d.dataset.d)}));
+    ["pointerdown","touchstart","focusin"].forEach(ev=>box.addEventListener(ev,()=>box._hold=true,{passive:true}));
+    clearInterval(box._t);
+    if(list.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      box._t=setInterval(()=>{if(box._hold||box.closest("section").hidden)return;const i=Math.round(tr.scrollLeft/tr.clientWidth);go((i+1)%list.length)},6000);
+  });
+}
 const F=[
 {n:{es:"Chivito",en:"Chivito",pt:"Chivito"},d:{es:"El plato nacional: lomito fino de vaca con jamón, muzzarella, huevo, lechuga y tomate. Se pide de tres formas:",en:"The national dish: thin beef steak with ham, mozzarella, egg, lettuce and tomato. It comes three ways:",pt:"O prato nacional: bife fino de carne bovina com presunto, muçarela, ovo, alface e tomate. Pede-se de três formas:"},
  hist:{es:"El 31 de diciembre de 1944, en el bar El Mejillón de Punta del Este, una turista argentina pidió \"chivito\", la carne de cabrito que se come en Argentina. En Uruguay no se acostumbraba y no había. Antonio Carbonaro, el dueño, no quiso dejarla sin cenar: tostó pan con manteca y le puso una feta de jamón y un churrasquito de lomo jugoso. A la clienta le encantó. El sándwich se quedó con el nombre de chivito, aunque no tiene nada de cabrito, y con los años se le fueron sumando muzzarella, huevo, lechuga, tomate y panceta hasta llegar a todo Uruguay.",en:"On December 31, 1944, at El Mejillón bar in Punta del Este, an Argentine tourist asked for 'chivito', the goat meat eaten in Argentina. It wasn't eaten in Uruguay and there was none. The owner, Antonio Carbonaro, didn't want to send her away hungry: he toasted buttered bread and added a slice of ham and a juicy little beef steak. She loved it. The sandwich kept the name chivito, even though it has no goat in it, and over the years mozzarella, egg, lettuce, tomato and bacon were added until it spread across Uruguay.",pt:"Em 31 de dezembro de 1944, no bar El Mejillón de Punta del Este, uma turista argentina pediu 'chivito', a carne de cabrito comum na Argentina. No Uruguai não se costumava comer e não havia. O dono, Antonio Carbonaro, não quis deixá-la sem jantar: tostou pão com manteiga e colocou uma fatia de presunto e um bifinho de filé suculento. A cliente adorou. O sanduíche ficou com o nome de chivito, embora não tenha nada de cabrito, e com os anos ganhou muçarela, ovo, alface, tomate e bacon até se espalhar por todo o Uruguai."},
@@ -680,7 +730,7 @@ function renderText(){
   $("#t-rest").textContent=t.rest;$("#t-route").textContent=t.route;$("#t-cult").textContent=t.cult;$("#rq").placeholder=t.rq;$("#rnote").textContent=t.rnote;$("#addT").textContent=t.addT;
   ["mn","mz","mt","mp","md"].forEach(k=>$("#l-"+k).textContent=t[k]);$("#addB").textContent=t.add;$("#copyB").textContent=t.copy;
 }
-function all(){renderText();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
+function all(){renderText();renderAds();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
 
 let VOICES=[];
 function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000)}
@@ -801,7 +851,7 @@ const XL={"Montevideo's main square, with the statue of Artigas and his mausoleu
   if(typeof o.es==="string"&&typeof o.en==="string"){const x=XL[o.en];if(o.fr==null)o.fr=x&&x[0]||o.es;if(o.it==null)o.it=x&&x[1]||o.es;if(o.ja==null)o.ja=x&&x[2]||o.es}
   for(const k in o)add(o[k])};
  add([P,R,F,I,RT,RIV,CU,PAIS,FROM,G,TY,FX]);
- T.fr={};T.it={};T.ja={};for(const k in T.en){const x=XL[T.en[k]];T.fr[k]=x&&x[0]||T.es[k];T.it[k]=x&&x[1]||T.es[k];T.ja[k]=x&&x[2]||T.es[k]}
+ T.fr={};T.it={};T.ja={};T.fr.adTag="À la une";T.it.adTag="In evidenza";T.ja.adTag="おすすめ";for(const k in T.en){const x=XL[T.en[k]];T.fr[k]=x&&x[0]||T.es[k];T.it[k]=x&&x[1]||T.es[k];T.ja[k]=x&&x[2]||T.es[k]}
  T.fr.int="Intérieur";T.fr.shop="Shoppings";T.it.int="Interno";T.it.shop="Shopping";T.fr.h1="Guía Celeste, guide pour touristes";T.it.h1="Guía Celeste, guida per turisti";T.ja.int="地方";T.ja.shop="モール";T.ja.mvd="モンテビデオ";}
 try{const l=localStorage.getItem("gc-lang");if(T[l]){L=l;document.querySelectorAll(".langs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L))}
   const f=+localStorage.getItem("gc-from");if(FROM[f])from=f}catch(e){}
