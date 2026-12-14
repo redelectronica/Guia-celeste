@@ -49,8 +49,8 @@ small{color:#5a6b7c;font-size:13px}
     <label for="n">Tu nombre</label>
     <input id="n" maxlength="30" autocomplete="given-name" placeholder="Ej.: Juan" required>
     <label for="c">Número de móvil (opcional)</label>
-    <input id="c" maxlength="8" inputmode="numeric" placeholder="Ej.: 15">
-    <small>Si manejás más de un taxi, dejalo vacío: el QR y el link van con vos, no con el auto. Lo importante es tu WhatsApp.</small>
+    <input id="c" maxlength="20" inputmode="numeric" placeholder="Ej.: 10  ·  o varios: 08, 10">
+    <small>Si manejás más de un taxi, ponelos todos separados por coma (08, 10). El QR y el link van con vos, no con el auto.</small>
     <label for="w">Tu WhatsApp</label>
     <input id="w" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ej.: 099 123 456" required>
     <p class="err" id="err" role="alert"></p>
@@ -89,16 +89,16 @@ function make(d){
   const link=base+"?"+q;
   const qr=qrcode(0,"M");qr.addData(link);qr.make();const png=qr.createDataURL(12,4);
   $("#qr").src=png;$("#dl").href=png;
-  $("#who").textContent="🚕 "+d.n+(d.c?" · Móvil "+d.c:"");
+  const v=d.c?d.c.split(","):[];$("#who").textContent="🚕 "+d.n+(v.length===1?" · Móvil "+v[0]:v.length?" · Móviles "+v.slice(0,-1).join(", ")+" y "+v[v.length-1]:"");
   $("#share").href="https://wa.me/"+d.w+"?text="+encodeURIComponent("Mi QR de la Guía Uruguay Digital: "+link);
   $("#bien").href=base+"bienvenida.html?"+q;
   $("#url").href=link;$("#url").textContent=link;$("#open").href=link;cur=link;
   $("#res").hidden=false;
 }
 let saved=null;try{saved=JSON.parse(localStorage.getItem("gc-mi-chofer")||"null")}catch(e){}
-if(saved&&saved.n&&saved.w){$("#n").value=saved.n;$("#c").value=saved.m||"";$("#w").value=saved.w.startsWith("598")?"0"+saved.w.slice(3):saved.w;make({n:saved.n,c:saved.m||"",w:saved.w})}
+if(saved&&saved.n&&saved.w){$("#n").value=saved.n;$("#c").value=(saved.m||"").split(",").join(", ");$("#w").value=saved.w.startsWith("598")?"0"+saved.w.slice(3):saved.w;make({n:saved.n,c:saved.m||"",w:saved.w})}
 $("#f").addEventListener("submit",e=>{e.preventDefault();
-  const n=$("#n").value.trim().slice(0,30),c=$("#c").value.trim().replace(/[^\w-]/g,"").slice(0,8),w=wa($("#w").value);
+  const n=$("#n").value.trim().slice(0,30),c=($("#c").value.match(/\d{1,4}/g)||[]).slice(0,4).join(","),w=wa($("#w").value);
   if(!n){$("#err").textContent="Poné tu nombre.";$("#n").focus();return}
   if(!w){$("#err").textContent="Revisá el WhatsApp: tiene que ser un celular, por ejemplo 099 123 456.";$("#w").focus();return}
   $("#err").textContent="";

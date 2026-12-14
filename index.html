@@ -749,15 +749,18 @@ const CH_T={es:["Tu chofer","Móvil","Guardá su contacto para tu próximo viaje
  it:["Il tuo autista","Auto","Salva il suo contatto per il prossimo viaggio.","Chiama","Ciao, ho la Guía Uruguay Digital. Vorrei un taxi."],
  ja:["あなたの運転手","車両","次の移動のために連絡先を保存してください。","電話","こんにちは、Guía Uruguay Digitalを見ました。タクシーをお願いします。"]};
 let CHOF=null;
-{const q=new URLSearchParams(location.search),c=(q.get("c")||"").slice(0,8),n=(q.get("n")||"").trim().slice(0,30),w=(q.get("w")||"").replace(/\D/g,"");
+{const q=new URLSearchParams(location.search),c=((q.get("c")||"").match(/\d{1,4}/g)||[]).slice(0,4).join(","),n=(q.get("n")||"").trim().slice(0,30),w=(q.get("w")||"").replace(/\D/g,"");
  // el chofer arma su propio QR en chofer.html: el link trae nombre (n), móvil (c) y WhatsApp (w)
  if(n&&/^\d{8,15}$/.test(w)){CHOF={n,w,m:c};try{localStorage.setItem("gc-chofer-d",JSON.stringify(CHOF))}catch(e){}}
  else if(c&&CHOFERES[c]){CHOF={...CHOFERES[c],m:c};try{localStorage.setItem("gc-chofer-d",JSON.stringify(CHOF))}catch(e){}}
  else{try{const d=JSON.parse(localStorage.getItem("gc-chofer-d")||"null");if(d&&d.n&&/^\d{8,15}$/.test(d.w))CHOF=d}catch(e){}
   if(!CHOF){let k=null;try{k=localStorage.getItem("gc-chofer")}catch(e){}if(k&&CHOFERES[k])CHOF={...CHOFERES[k],m:k}}}}
+const CH_PL={es:["Móviles"," y "],en:["Cars"," & "],pt:["Carros"," e "],fr:["Voitures"," et "],it:["Auto"," e "],ja:["車両","・"]};
+function movTxt(m,t){const v=String(m||"").split(",").filter(Boolean);if(!v.length)return"";const pl=CH_PL[L]||CH_PL.es;
+  return v.length===1?t[1]+" "+v[0]:pl[0]+" "+v.slice(0,-1).join(", ")+pl[1]+v[v.length-1]}
 function renderChofer(){const box=$("#chofer");if(!box)return;if(!CHOF){box.hidden=true;return}
-  const t=CH_T[L]||CH_T.es,msg=encodeURIComponent(t[4]+(CHOF.m?" ("+t[1]+" "+CHOF.m+")":""));
-  box.innerHTML=`<div class="ci"><b>🚕 ${t[0]}: ${esc(CHOF.n)}${CHOF.m?` · ${t[1]} ${esc(CHOF.m)}`:""}</b><small>${t[2]}</small></div><div class="cb"><a class="wa" href="https://wa.me/${CHOF.w}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="tel" href="tel:+${CHOF.w}">📞 ${t[3]}</a></div>`;box.hidden=false}
+  const t=CH_T[L]||CH_T.es,mv=movTxt(CHOF.m,t),msg=encodeURIComponent(t[4]+(mv?" ("+mv+")":""));
+  box.innerHTML=`<div class="ci"><b>🚕 ${t[0]}: ${esc(CHOF.n)}${mv?` · ${esc(mv)}`:""}</b><small>${t[2]}</small></div><div class="cb"><a class="wa" href="https://wa.me/${CHOF.w}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="tel" href="tel:+${CHOF.w}">📞 ${t[3]}</a></div>`;box.hidden=false}
 function all(){renderChofer();renderText();renderAds();renderFrom();renderPlaces();renderRoute();renderCult();renderRest();renderFood();renderInfo()}
 
 let VOICES=[];
