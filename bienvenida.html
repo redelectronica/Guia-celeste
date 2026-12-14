@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bienvenida · Guía Celeste</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="bienvenida.webmanifest">
+<meta name="theme-color" content="#3d8fd1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Página para el chofer: muestra el mensaje de bienvenida en el idioma del pasajero, lo lee en voz alta y muestra el QR */
+:root{color-scheme:light;--sky:#3d8fd1;--deep:#1d5d96;--ink:#0f2236;--sun:#f2b705;--soft:#e7f2fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--sky);color:#fff;padding:16px max(4vw,16px);display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:10px}
+header h1{margin:0;font-size:22px;line-height:1.1}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.langs button{min-height:64px;border:2px solid var(--soft);background:#fff;border-radius:14px;font:800 15px Archivo,sans-serif;color:var(--deep);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.langs button span{font-size:24px;line-height:1}
+.langs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+@media(max-width:420px){.langs button{font-size:13px}}
+.msg{margin:16px 0;padding:18px;border-radius:16px;background:var(--soft);font-size:clamp(19px,5vw,24px);line-height:1.4;font-weight:600;min-height:150px}
+.play{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--sky);color:#fff;font:800 19px Archivo,sans-serif;cursor:pointer}
+.play[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.qr{margin:20px auto 0;text-align:center}
+.qr img{width:min(70vw,280px);height:auto;border:10px solid #fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.qr p{margin:8px 0 0;font-weight:700;color:var(--deep)}
+.note{font-size:13px;color:#5a6b7c;text-align:center;margin-top:18px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><div><h1>Guía Celeste</h1><p id="sub">Mensaje para el pasajero</p></div></header>
+<main>
+  <div class="langs" role="group" aria-label="Idioma del pasajero">
+    <button data-l="es" aria-pressed="true"><span>🇺🇾</span>ES</button>
+    <button data-l="en" aria-pressed="false"><span>🇺🇸</span>EN</button>
+    <button data-l="pt" aria-pressed="false"><span>🇧🇷</span>PT</button>
+    <button data-l="fr" aria-pressed="false"><span>🇫🇷</span>FR</button>
+    <button data-l="it" aria-pressed="false"><span>🇮🇹</span>IT</button>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <button class="play" id="play" aria-pressed="false">🔊 Escuchar</button>
+  <div class="qr"><img src="data:image/png;base64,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" alt="Código QR de la Guía Celeste"><p id="scan">Escaneá con la cámara</p></div>
+  <p class="note">Tocá el idioma del pasajero: el mensaje se escucha en ese idioma.</p>
+</main>
+<script>
+{
+const M={
+es:{t:"¡Bienvenido a Uruguay! Le regalo la Guía Celeste, una guía digital gratuita para turistas, con los lugares, los paseos y las comidas que no se puede perder. Escanee este código QR con la cámara de su celular y ábrala. La puede usar en español, inglés, portugués, francés o italiano. ¡Que disfrute su estadía!",p:"🔊 Escuchar",s:"Escanee con la cámara",v:["es-uy","es-ar","es-419","es-mx","es-us","es-es","es"],f:"es-419"},
+en:{t:"Welcome to Uruguay! Here is a gift for you: Guía Celeste, a free digital guide for tourists, with the places, outings and food you can't miss. Scan this QR code with your phone camera to open it. You can use it in English, Spanish, Portuguese, French or Italian. Enjoy your stay!",p:"🔊 Listen",s:"Scan with your camera",v:["en-us","en-gb","en"],f:"en-US"},
+pt:{t:"Bem-vindo ao Uruguai! Tenho um presente para você: a Guía Celeste, um guia digital gratuito para turistas, com os lugares, os passeios e as comidas que você não pode perder. Escaneie este código QR com a câmera do celular para abri-lo. Você pode usá-lo em português, espanhol, inglês, francês ou italiano. Aproveite a sua estadia!",p:"🔊 Ouvir",s:"Escaneie com a câmera",v:["pt-br","pt"],f:"pt-BR"},
+fr:{t:"Bienvenue en Uruguay ! Voici un cadeau pour vous : la Guía Celeste, un guide numérique gratuit pour les touristes, avec les lieux, les balades et les plats à ne pas manquer. Scannez ce code QR avec l'appareil photo de votre téléphone pour l'ouvrir. Vous pouvez l'utiliser en français, espagnol, anglais, portugais ou italien. Bon séjour !",p:"🔊 Écouter",s:"Scannez avec l'appareil photo",v:["fr-fr","fr-ca","fr"],f:"fr-FR"},
+it:{t:"Benvenuti in Uruguay! Ecco un regalo per voi: la Guía Celeste, una guida digitale gratuita per turisti, con i luoghi, le passeggiate e i piatti da non perdere. Inquadrate questo codice QR con la fotocamera del telefono per aprirla. Potete usarla in italiano, spagnolo, inglese, portoghese o francese. Buon soggiorno!",p:"🔊 Ascolta",s:"Inquadrate con la fotocamera",v:["it-it","it"],f:"it-IT"}
+};
+let L="es",VOICES=[],speaking=false;
+const $=s=>document.querySelector(s);
+const load=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
+try{load();speechSynthesis.addEventListener("voiceschanged",load)}catch(e){}
+function voice(){if(!VOICES.length)load();const n=x=>(x.lang||"").replace("_","-").toLowerCase();
+  for(const p of M[L].v){const all=VOICES.filter(x=>n(x).startsWith(p));if(all.length)return all.find(x=>/google|natural|online/i.test(x.name))||all[0]}return null}
+function stop(){try{speechSynthesis.cancel()}catch(e){}speaking=false;$("#play").setAttribute("aria-pressed","false");$("#play").textContent=M[L].p}
+function speak(){
+  try{
+    if(speaking){stop();return}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(M[L].t),v=voice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang=M[L].f;
+    u.rate=.95;u.onend=stop;u.onerror=stop;
+    speaking=true;$("#play").setAttribute("aria-pressed","true");$("#play").textContent="⏹";
+    speechSynthesis.speak(u);
+  }catch(e){stop()}
+}
+function show(){document.documentElement.lang=L;$("#msg").textContent=M[L].t;$("#play").textContent=speaking?"⏹":M[L].p;$("#scan").textContent=M[L].s;
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L))}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{stop();L=b.dataset.l;show();speak()}));
+$("#play").addEventListener("click",speak);
+show();
+}
+</script>
+</body>
+</html>
