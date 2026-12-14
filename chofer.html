@@ -34,6 +34,9 @@ small{color:#5a6b7c;font-size:13px}
 .card .who{font-weight:800;margin:4px 0 10px}
 .card img{width:min(70vw,260px);height:auto;image-rendering:pixelated}
 .card p{margin:6px 0 0;font-size:14px}
+.lnk{margin-top:14px;border:2px solid #c9dcec;border-radius:12px;padding:10px 12px;background:#fff}
+.lnk b{color:var(--deep);display:block;margin-bottom:4px}
+.lnk a{word-break:break-all;font-size:14px;color:var(--deep)}
 .ok{background:var(--soft);border-radius:12px;padding:12px;margin-top:12px;font-size:15px}
 @media print{header,form,.noprint,.intro{display:none!important}main{padding:0}.card{border:3px solid #000;margin-top:20mm}}
 </style>
@@ -61,11 +64,14 @@ small{color:#5a6b7c;font-size:13px}
       <p>Free tourist guide · Guía gratis para turistas</p>
     </div>
     <div class="noprint">
+      <div class="lnk"><b>🔗 Tu link (para abrir sin escanear)</b><a id="url" target="_blank" rel="noopener"></a></div>
+      <button class="btn" type="button" id="copy">📋 Copiar mi link</button>
+      <a class="btn main" id="open" target="_blank" rel="noopener">📲 Abrir la guía en mi celular</a>
       <a class="btn" id="dl" download="mi-qr-guia-uruguay.gif">⬇️ Descargar el QR</a>
       <button class="btn sec" type="button" id="print">🖨️ Imprimir</button>
       <a class="btn wa" id="share" target="_blank" rel="noopener">💬 Mandármelo por WhatsApp</a>
       <a class="btn sec" id="bien">🗣️ Mi página de bienvenida</a>
-      <a class="btn sec" id="test" target="_blank" rel="noopener">👀 Probar cómo lo ve el turista</a>
+      <div class="ok">Para tener la guía como app: tocá <b>Abrir la guía en mi celular</b> y en el menú del navegador elegí <b>Agregar a la pantalla de inicio</b> o <b>Instalar</b>. Así la tenés siempre a mano para mostrársela al pasajero.</div>
       <div class="ok">Tus datos quedan guardados en este celular. Para cambiarlos, corregilos arriba y tocá de nuevo <b>Crear mi QR</b>; después reimprimí el QR.</div>
     </div>
   </div>
@@ -86,7 +92,7 @@ function make(d){
   $("#who").textContent="🚕 "+d.n+(d.c?" · Móvil "+d.c:"");
   $("#share").href="https://wa.me/"+d.w+"?text="+encodeURIComponent("Mi QR de la Guía Uruguay Digital: "+link);
   $("#bien").href=base+"bienvenida.html?"+q;
-  $("#test").href=link;
+  $("#url").href=link;$("#url").textContent=link;$("#open").href=link;cur=link;
   $("#res").hidden=false;
 }
 let saved=null;try{saved=JSON.parse(localStorage.getItem("gc-mi-chofer")||"null")}catch(e){}
@@ -99,6 +105,10 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();
   try{localStorage.setItem("gc-mi-chofer",JSON.stringify({n,m:c,w}))}catch(e){}
   make({n,c,w});$("#res").scrollIntoView({behavior:"smooth"});
 });
+let cur="";
+$("#copy").addEventListener("click",async()=>{const b=$("#copy");
+  try{await navigator.clipboard.writeText(cur);b.textContent="✅ Link copiado"}catch(e){const r=document.createRange();r.selectNodeContents($("#url"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent="Mantené apretado el link para copiarlo"}
+  setTimeout(()=>b.textContent="📋 Copiar mi link",2500)});
 $("#print").addEventListener("click",()=>print());
 }
 </script>
