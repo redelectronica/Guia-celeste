@@ -554,13 +554,16 @@ function renderAds(){
       <span class="adtx"><b>${esc(a.name)}</b><span>${esc(a.text)}</span><em>${esc(a.cta)} →</em></span></a>`).join("")}</div>
       ${list.length>1?`<div class="addots">${list.map((_,i)=>`<button aria-label="${i+1}" data-d="${i}"${i?"":' aria-current="true"'}></button>`).join("")}</div>`:""}`;
     const tr=box.querySelector(".adtrack"),dots=[...box.querySelectorAll(".addots button")];
-    const go=i=>{const w=tr.clientWidth;tr.scrollTo({left:i*w,behavior:"smooth"})};
+    const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const go=i=>{const w=tr.clientWidth;tr.scrollTo({left:i*w,behavior:calm?"auto":"smooth"})};
     tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));dots.forEach((d,j)=>d.toggleAttribute("aria-current",j===i))},{passive:true});
-    dots.forEach(d=>d.addEventListener("click",()=>{box._hold=true;go(+d.dataset.d)}));
-    ["pointerdown","touchstart","focusin"].forEach(ev=>box.addEventListener(ev,()=>box._hold=true,{passive:true}));
+    const pause=()=>{box._hold=Date.now()+8000};
+    dots.forEach(d=>d.addEventListener("click",()=>{pause();go(+d.dataset.d)}));
+    ["pointerdown","touchstart","focusin"].forEach(ev=>box.addEventListener(ev,pause,{passive:true}));
     clearInterval(box._t);
-    if(list.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      box._t=setInterval(()=>{if(box._hold||box.closest("section").hidden)return;const i=Math.round(tr.scrollLeft/tr.clientWidth);go((i+1)%list.length)},6000);
+    // cambia solo cada 4 segundos; si el turista lo toca, espera 8 segundos y sigue
+    if(list.length>1)
+      box._t=setInterval(()=>{if((box._hold&&Date.now()<box._hold)||box.closest("section").hidden)return;const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));go((i+1)%list.length)},4000);
   });
 }
 const F=[
