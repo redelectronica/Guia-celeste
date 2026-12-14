@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mi QR de chofer · Guía Uruguay Digital</title>
+<title>Mi QR y mi link de chofer · Guía Uruguay Digital</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#3d8fd1">
@@ -42,9 +42,9 @@ small{color:#5a6b7c;font-size:13px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt=""><div><h1>Guía Uruguay Digital</h1><p>Armá tu QR de chofer</p></div></header>
+<header><img src="icon-192.png" alt=""><div><h1>Guía Uruguay Digital</h1><p>Armá tu QR y tu link de chofer</p></div></header>
 <main>
-  <p class="intro">Poné tus datos y te sale <b>tu propio QR</b>. Cuando el pasajero lo escanee, la guía le muestra tu nombre y botones para escribirte por WhatsApp o llamarte, para el próximo viaje.</p>
+  <p class="intro">Poné tus datos y te salen <b>tu propio QR y tu propio link</b>: el QR para el respaldo del auto y el link para abrir la guía en tu celular sin escanear. Cuando el pasajero lo escanee, la guía le muestra tu nombre y botones para escribirte por WhatsApp o llamarte, para el próximo viaje.</p>
   <form id="f" novalidate>
     <label for="n">Tu nombre</label>
     <input id="n" maxlength="30" autocomplete="given-name" placeholder="Ej.: Juan" required>
@@ -54,7 +54,7 @@ small{color:#5a6b7c;font-size:13px}
     <label for="w">Tu WhatsApp</label>
     <input id="w" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ej.: 099 123 456" required>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn main" type="submit">✅ Crear mi QR</button>
+    <button class="btn main" type="submit">✅ Crear mi QR y mi link</button>
   </form>
   <div id="res" hidden>
     <div class="card">
@@ -72,7 +72,7 @@ small{color:#5a6b7c;font-size:13px}
       <a class="btn wa" id="share" target="_blank" rel="noopener">💬 Mandármelo por WhatsApp</a>
       <a class="btn sec" id="bien">🗣️ Mi página de bienvenida</a>
       <div class="ok">Para tener la guía como app: tocá <b>Abrir la guía en mi celular</b> y en el menú del navegador elegí <b>Agregar a la pantalla de inicio</b> o <b>Instalar</b>. Así la tenés siempre a mano para mostrársela al pasajero.</div>
-      <div class="ok">Tus datos quedan guardados en este celular. Para cambiarlos, corregilos arriba y tocá de nuevo <b>Crear mi QR</b>; después reimprimí el QR.</div>
+      <div class="ok">Tus datos quedan guardados en este celular. Para cambiarlos, corregilos arriba y tocá de nuevo <b>Crear mi QR y mi link</b>; después reimprimí el QR.</div>
     </div>
   </div>
 </main>
