@@ -828,7 +828,8 @@ $("#q").addEventListener("input",renderPlaces);
 $("#places").addEventListener("click",e=>{const b=e.target.closest(".say");if(b)say(+b.dataset.i)});
 
 // ===== Colaboraciones (links de Mercado Pago, uno por monto). Un botón solo aparece si tiene link. =====
-const DONACIONES=[{monto:400, url:"https://mpago.la/2EoVace"},{monto:500, url:"https://mpago.la/33tBTfK"}];
+// Desactivadas por ahora. Para volver a mostrarlas: [{monto:400, url:"https://mpago.la/2EoVace"},{monto:500, url:"https://mpago.la/33tBTfK"}]
+const DONACIONES=[];
 {const ok=DONACIONES.filter(d=>/^https:\/\//.test(d.url));
  if(ok.length){$("#donB").innerHTML=ok.map(d=>`<a class="btn go" href="${d.url}" target="_blank" rel="noopener">💙 $${d.monto}</a>`).join("");$("#coffee").hidden=false}}
 // ===== Contador de visitas anónimo (Supabase, igual que Fanáticos de la Playa) =====
