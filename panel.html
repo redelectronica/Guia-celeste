@@ -84,12 +84,37 @@ th{color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;
     <div class="note"><b>Personas:</b> celulares distintos. <b>Nuevas:</b> entraron por primera vez ese día. <b>Visitas:</b> veces que abrieron la app (si alguien la abre varias veces en media hora, cuenta una sola).</div>
   </section>
 
+  <section class="card" id="chofcard" hidden>
+    <h2>Visitas por chofer</h2>
+    <div id="chofbox"></div>
+    <div class="note">Cuenta <b>personas</b> (celulares distintos) que entraron con el QR o el link de cada chofer. Si el turista vuelve a abrir la guía otro día, le sigue contando al mismo chofer.</div>
+  </section>
+
+  <section class="card" id="qrcard" hidden>
+    <h2>Crear el QR de un chofer</h2>
+    <form id="qrform" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="qrname" maxlength="24" placeholder="Nombre del chofer, ej.: Juan" aria-label="Nombre del chofer" style="flex:1 1 180px">
+      <button class="btn" type="submit">Crear QR y link</button>
+    </form>
+    <div id="qrout" hidden style="text-align:center;margin-top:14px">
+      <div style="font-weight:800" id="qrwho"></div>
+      <img id="qrimg" alt="QR del chofer" style="width:min(70vw,240px);image-rendering:pixelated;margin:8px auto;display:block;background:#fff;padding:6px;border-radius:10px">
+      <div class="note" style="text-align:left">Link de la guía (para el QR del respaldo):<br><a id="qrlink" target="_blank" rel="noopener" style="word-break:break-all"></a></div>
+      <div class="note" style="text-align:left">Página de bienvenida de este chofer (muestra su QR en el celular):<br><a id="qrbien" target="_blank" rel="noopener" style="word-break:break-all"></a></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+        <a class="btn" id="qrdl" download>Descargar QR</a>
+        <a class="btn ghost" id="qrwa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
   <div class="row" id="actions" hidden style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="btn ghost" type="button" id="reload">Actualizar</button>
     <button class="btn ghost" type="button" id="logout">Salir</button>
   </div>
 </div>
 
+<script src="qrcode.js"></script>
 <script>
 const SUPABASE_URL = "https://sgilsmuazyphvclxdeoi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_W69j7lDdPAaizqlz0RSctg_bjth2Jzk";
@@ -151,9 +176,30 @@ function dibujar(rows){
   svg.addEventListener("pointerleave",()=>tip.hidden=true);
 }
 
+
+// ===== Visitas por chofer (necesita correr una vez supabase-choferes.sql) =====
+async function cargarChoferes(clave){
+  const h={apikey:SUPABASE_KEY,"Content-Type":"application/json"};if(!SUPABASE_KEY.startsWith("sb_"))h.Authorization="Bearer "+SUPABASE_KEY;
+  $("chofcard").hidden=false;$("qrcard").hidden=false;
+  try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/visitas_por_chofer`,{method:"POST",headers:h,body:JSON.stringify({p_clave:clave})});
+    if(!r.ok)throw 0;const rows=await r.json();
+    $("chofbox").innerHTML=!rows.length?'<div class="note">Todavía no hay visitas con QR de chofer. Creá el QR de cada chofer acá abajo.</div>':
+      `<table><thead><tr><th>#</th><th>Chofer</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.chofer)}</td><td>${fmtN(x.hoy)}</td><td>${fmtN(x.d7)}</td><td>${fmtN(x.d30)}</td><td>${fmtN(x.total)}</td></tr>`).join("")}</tbody></table>`;
+  }catch(e){$("chofbox").innerHTML='<div class="err">Falta activar el conteo por chofer en Supabase (correr una vez el archivo supabase-choferes.sql).</div>'}
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function codigo(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24)}
+$("qrform").addEventListener("submit",e=>{e.preventDefault();const n=$("qrname").value.trim(),c=codigo(n);if(!c)return;
+  const base=new URL("./",location.href).href,link=base+"?qr=1&c="+c,bien=base+"bienvenida.html?c="+c;
+  const qr=qrcode(0,"M");qr.addData(link);qr.make();const img=qr.createDataURL(12,4);
+  $("qrimg").src=img;$("qrdl").href=img;$("qrdl").download="qr-guia-"+c+".gif";
+  $("qrwho").textContent="Chofer: "+n+"  (código: "+c+")";
+  $("qrlink").href=link;$("qrlink").textContent=link;$("qrbien").href=bien;$("qrbien").textContent=bien;
+  $("qrwa").href="https://wa.me/?text="+encodeURIComponent("Tu QR de la Guía Uruguay Digital: "+link+"\nTu página de bienvenida para el pasajero: "+bien);
+  $("qrout").hidden=false;});
 async function entrar(clave){
   $("err").hidden=true;
-  try{ const d=await cargar(clave); store("gc_panel",clave); mostrar(d); }
+  try{ const d=await cargar(clave); store("gc_panel",clave); mostrar(d); cargarChoferes(clave); }
   catch(e){ $("err").textContent=e.message; $("err").hidden=false; $("login").hidden=false; store("gc_panel",null); }
 }
 $("form").addEventListener("submit",e=>{e.preventDefault(); const c=$("clave").value.trim(); if(c)entrar(c);});

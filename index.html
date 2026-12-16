@@ -837,14 +837,22 @@ const SUPABASE_URL="https://sgilsmuazyphvclxdeoi.supabase.co";
 const SUPABASE_KEY="sb_publishable_W69j7lDdPAaizqlz0RSctg_bjth2Jzk"; // clave pública
 function visitanteId(){let id=null;try{id=localStorage.getItem("gc_visitante")}catch(e){}
   if(!id){id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12);try{localStorage.setItem("gc_visitante",id)}catch(e){}}return id}
+// Qué chofer trajo a este turista: el QR de cada chofer lleva ?c=nombre (solo un código, sin teléfono).
+// Se recuerda en el celular, así las próximas visitas del mismo turista también le cuentan a ese chofer.
+function refChofer(){const c=(new URLSearchParams(location.search).get("c")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24);
+  if(c){try{localStorage.setItem("gc_ref",c)}catch(e){}return c}
+  try{return localStorage.getItem("gc_ref")}catch(e){return null}}
 function contarVisita(){
   if(location.protocol!=="https:"||!navigator.onLine)return;
   try{if(sessionStorage.getItem("gc_visita"))return;sessionStorage.setItem("gc_visita","1")}catch(e){}
   const qs=new URLSearchParams(location.search),origen=qs.has("qr")?"qr":"web";
   const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const h={apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"};if(!SUPABASE_KEY.startsWith("sb_"))h.Authorization="Bearer "+SUPABASE_KEY;
-  const send=idi=>fetch(`${SUPABASE_URL}/rest/v1/guia_visitas`,{method:"POST",headers:h,body:JSON.stringify({visitante:visitanteId(),instalada:standalone,idioma:idi,origen})});
-  send(L).then(r=>{if(!r.ok&&L!=="es"&&L!=="en"&&L!=="pt")send(null)}).catch(()=>{});
+  const chofer=refChofer();
+  const send=(idi,ch)=>{const b={visitante:visitanteId(),instalada:standalone,idioma:idi,origen};if(ch)b.chofer=ch;
+    return fetch(`${SUPABASE_URL}/rest/v1/guia_visitas`,{method:"POST",headers:h,body:JSON.stringify(b)})};
+  // si la base todavía no acepta el idioma o el chofer, se manda la visita sin esos datos
+  send(L,chofer).then(r=>{if(!r.ok)send(["es","en","pt"].includes(L)?L:null,null)}).catch(()=>{});
 }
 if("serviceWorker" in navigator&&location.protocol==="https:"){
   const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
